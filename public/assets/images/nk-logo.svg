@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" fill="none">
+  <!-- NK Monogram -->
+  <g id="nk-mark">
+    <!-- 'N' in Natural Paper Off-White -->
+    <path d="M12 16 H24 L48 54 V16 H60 V64 H48 L24 26 V64 H12 Z" fill="#f5f5f2" />
+    
+    <!-- 'K' in Vibrant Signal Cyan -->
+    <path d="M68 16 H80 V37 L100 16 H116 L91 42 L118 64 H101 L79 46 V64 H68 Z" fill="#29d9ff" />
+  </g>
+  
+  <!-- 'TECHNOLOGIES' Wordmark in Natural Paper Off-White -->
+  <text x="136" y="47" fill="#f5f5f2" font-family="'Montserrat', -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="0.22em">TECHNOLOGIES</text>
+</svg>

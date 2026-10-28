@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer theme {
+  :root {
+    --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
+    --color-ink: #050505;
+    --color-coal: #0a0a0a;
+    --color-paper: #f5f5f2;
+    --color-silver: #b8bdc3;
+    --color-mute: #777b82;
+    --color-signal: #29d9ff;
+    --color-signal-deep: #00beea;
+    --color-ice: #ddf8ff;
+    --ease-expo: cubic-bezier(.16, 1, .3, 1);
+    --ease-quart: cubic-bezier(.76, 0, .24, 1);
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --nav-h: 5rem;
+  }
+}
+
+/* Custom cursor behavior (Krutonic exact system) */
+html.has-cursor, html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select {
+  cursor: auto !important;
+}
+
+/* Natural Organic Film Grain */
+.grain::after {
+  content: "";
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+/* Architectural Grid */
+.arch-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    linear-gradient(to right, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 242, 0.035) 1px, transparent 1px);
+  background-size: clamp(56px, 7vw, 120px) clamp(56px, 7vw, 120px);
+  mask-image: radial-gradient(ellipse 70% 60% at 55% 45%, #000 25%, transparent 75%);
+}
+
+/* Outlined Architectural Typography */
+.text-outline {
+  color: var(--knock, var(--color-coal));
+  -webkit-text-stroke: calc(var(--stroke-w, 1.5px) * 2) var(--stroke-c, var(--color-paper));
+  paint-order: stroke fill;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cut-corner polygon button shape */
+.btn-cut {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+/* Dual Color Gradient: Upper White (15%) transitioning to Vibrant Electric Blue / Cyan (100%) like the logo */
+.text-dual-gradient {
+  background-image: linear-gradient(180deg, #ffffff 15%, #b5ecff 55%, #29d9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dual Color Gradient with subtle Logo Violet undertone */
+.text-logo-gradient {
+  background-image: linear-gradient(180deg, #ffffff 15%, #c4b5fd 50%, #29d9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* Typography Hierarchy */
+.display-xl {
+  font-size: clamp(2.9rem, 10.5vw, 12.5rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-size: clamp(2.4rem, 7vw, 8rem);
+  font-weight: 750;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.display-md {
+  font-size: clamp(1.8rem, 4.4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Marquee Animations */
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 28s linear infinite;
+}
+
+/* Scroll Dot Drop Animation */
+@keyframes scroll-dot {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s cubic-bezier(.76, 0, .24, 1) infinite;
+}
+
+/* Custom Lenis Smooth Scroll resets */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}

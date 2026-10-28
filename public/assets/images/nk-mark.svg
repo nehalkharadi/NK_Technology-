@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="16" fill="#050505" />
+  <!-- 'N' in Natural Paper Off-White -->
+  <path d="M16 28 H30 L58 72 V28 H72 V92 H58 L30 48 V92 H16 Z" fill="#f5f5f2" />
+  
+  <!-- 'K' in Electric Signal Cyan -->
+  <path d="M80 28 H94 V53 L116 28 H134 L106 58 L136 92 H116 L93 63 V92 H80 Z" fill="#29d9ff" transform="scale(0.85) translate(10, 10)" />
+</svg>
