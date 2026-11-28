@@ -75,7 +75,7 @@ export default function Hero() {
       {/* Massive Kinetic Headline with Scroll Parallax Flow */}
       <div className="relative z-20 my-auto">
         <h1 id="hero-title" className="uppercase select-none">
-          {/* Line 1: SOFTWARE with Upper White to Bottom Electric Blue Gradient & Flow Left on Scroll */}
+          {/* Line 1: ENGINEERING with Upper White to Bottom Electric Blue Gradient & Flow Left on Scroll */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}

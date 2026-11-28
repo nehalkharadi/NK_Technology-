@@ -101,10 +101,10 @@ export default function ServicesStack() {
         <div className="gutter flex items-center justify-between border-b border-white/10 pb-5 z-20">
           <div className="flex items-center gap-4">
             <span className="label text-[var(--color-silver)]">
-              [ 03 // Core Capabilities ]
+              [ 03 {'//'} Core Capabilities ]
             </span>
             <span className="hidden sm:inline text-xs font-mono text-[var(--color-mute)]">
-              // Scroll to explore architecture
+              {'//'} Scroll to explore architecture
             </span>
           </div>
 

@@ -49,7 +49,7 @@ export default function InsightsPage() {
           {articles.map((art) => (
             <article key={art.id} className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-3 flex flex-col gap-2">
-                <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{art.id} //</span>
+                <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{art.id} {'//'}</span>
                 <span className="label text-[var(--color-mute)]">{art.tag}</span>
                 <span className="text-xs text-[var(--color-silver)] mt-1">{art.date} · {art.readTime}</span>
               </div>

@@ -80,7 +80,7 @@ export default function ProcessPage() {
           {phases.map((p, i) => (
             <div key={i} className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-4 flex flex-col gap-3">
-                <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{p.num} //</span>
+                <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{p.num} {'//'}</span>
                 <h2 className="text-2xl md:text-4xl font-extrabold uppercase text-[var(--color-paper)]">
                   {p.title}
                 </h2>

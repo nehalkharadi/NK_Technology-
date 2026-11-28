@@ -30,7 +30,7 @@ export default function FounderSection() {
               data-cursor="Read"
               className="text-xs font-bold uppercase tracking-widest text-[var(--color-paper)] hover:text-[var(--color-signal)] transition-colors underline underline-offset-8"
             >
-              Learn More About Our Team & Stack →
+              Learn More About Our Team &amp; Stack &rarr;
             </Link>
           </div>
         </div>

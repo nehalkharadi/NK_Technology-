@@ -84,7 +84,7 @@ export default function ServicesPage() {
               <div className="lg:col-span-5 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-sm font-bold text-[var(--color-signal)]">
-                    {s.num} //
+                    {s.num} {'//'}
                   </span>
                   <span className="label text-[var(--color-mute)]">{s.badge}</span>
                 </div>

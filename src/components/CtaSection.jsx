@@ -29,11 +29,11 @@ export default function CtaSection() {
             Start a Project
           </CutButton>
           <a
-            href="mailto:contact@nktechnologies.in"
+            href="mailto:nehalkharadi658@gmail.com"
             data-cursor="Email"
             className="text-xs font-bold uppercase tracking-widest text-[var(--color-silver)] hover:text-[var(--color-paper)] transition-colors px-6 py-4"
           >
-            contact@nktechnologies.in
+            nehalkharadi658@gmail.com
           </a>
         </div>
       </div>

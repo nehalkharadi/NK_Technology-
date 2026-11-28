@@ -49,7 +49,7 @@ export default function HowWeWork() {
             >
               <div className="flex flex-col gap-6">
                 <span className="font-mono text-sm font-bold text-[var(--color-signal)]">
-                  {step.num} //
+                  {step.num} {'//'}
                 </span>
                 <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight text-[var(--color-paper)]">
                   {step.title}

@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((v) => (
               <div key={v.num} className="p-8 bg-[var(--color-coal)] border border-white/10 flex flex-col gap-4">
-                <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{v.num} //</span>
+                <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{v.num} {'//'}</span>
                 <h3 className="text-xl font-bold uppercase text-[var(--color-paper)]">{v.title}</h3>
                 <p className="text-sm text-[var(--color-silver)] leading-relaxed">{v.desc}</p>
               </div>

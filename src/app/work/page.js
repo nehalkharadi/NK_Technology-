@@ -68,11 +68,10 @@ export default function WorkPage() {
                 type="button"
                 onClick={() => setActiveFilter(cat)}
                 data-cursor="Select"
-                className={`text-xs font-bold uppercase tracking-wider px-5 py-2.5 transition-all duration-300 border ${
-                  activeFilter === cat
+                className={`text-xs font-bold uppercase tracking-wider px-5 py-2.5 transition-all duration-300 border ${activeFilter === cat
                     ? 'bg-[var(--color-signal)] text-[#050505] border-[var(--color-signal)] shadow-[0_0_15px_rgba(41,217,255,0.4)]'
                     : 'bg-white/5 text-[var(--color-silver)] border-white/10 hover:border-white/30'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
@@ -87,7 +86,7 @@ export default function WorkPage() {
               <div className="lg:col-span-5 flex flex-col gap-6">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-sm font-bold text-[var(--color-signal)]">
-                    {proj.id} //
+                    {proj.id} {'//'}
                   </span>
                   <span className="label text-[var(--color-mute)]">
                     {proj.client}

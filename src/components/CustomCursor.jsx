@@ -22,9 +22,9 @@ export default function CustomCursor() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     document.documentElement.classList.add('has-cursor');
-    setIsVisible(true);
 
     const handleMouseMove = (e) => {
+      setIsVisible(true);
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
 

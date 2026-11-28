@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 
-export default function CharRollLink({ href, text, isActive = false, dataCursor = 'View', className = '' }) {
+export default function CharRollLink({ href, text, isActive = false, dataCursor = '', className = '' }) {
   const chars = text.split('');
 
   return (
     <Link
       href={href}
-      data-cursor={dataCursor}
+      {...(dataCursor ? { 'data-cursor': dataCursor } : {})}
       className={`group relative flex items-center gap-2 py-2 text-[0.8125rem] font-medium tracking-[0.06em] uppercase text-[var(--color-silver)] transition-colors hover:text-[var(--color-paper)] ${isActive ? 'text-[var(--color-paper)]' : ''} ${className}`}
     >
       {/* Cyan Dot Indicator */}

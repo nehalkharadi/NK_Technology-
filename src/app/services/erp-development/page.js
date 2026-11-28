@@ -45,7 +45,7 @@ export default function ErpDevelopmentPage() {
             {modules.map((m, i) => (
               <div key={i} className="p-8 bg-[var(--color-coal)] border border-white/10 flex flex-col gap-4 hover:border-[var(--color-signal)]/60 transition-colors">
                 <span className="font-mono text-sm font-bold text-[var(--color-signal)]">
-                  0{i + 1} //
+                  0{i + 1} {'//'}
                 </span>
                 <h2 className="text-xl font-bold uppercase text-[var(--color-paper)]">
                   {m.title}

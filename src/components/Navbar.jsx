@@ -8,22 +8,15 @@ import CharRollLink from './CharRollLink';
 import CutButton from './CutButton';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   // Close mobile drawer on route change
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   const navItems = [
     { text: 'Home', href: '/' },
@@ -36,17 +29,17 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-80 flex justify-center px-3 pt-3 md:px-6 md:pt-4 transition-all duration-500">
+    <header
+      onMouseEnter={() => document.documentElement.classList.add('cursor-natural')}
+      onMouseLeave={() => document.documentElement.classList.remove('cursor-natural')}
+      className="fixed inset-x-0 top-0 z-80 flex justify-center px-3 pt-3 md:px-6 md:pt-4 transition-all duration-500"
+    >
       <nav
         aria-label="Main"
-        className={`flex w-full items-center justify-between border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] max-w-[124rem] px-4 sm:px-6 md:px-8 py-2 md:py-2.5 rounded-none ${
-          scrolled
-            ? 'border-white/15 bg-[#050505]/95 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)]'
-            : 'border-white/10 bg-[#070707]/60 backdrop-blur-md'
-        }`}
+        className="flex w-full items-center justify-between border border-white/15 bg-[#050505]/95 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] max-w-[124rem] px-4 sm:px-6 md:px-8 py-2 md:py-2.5 rounded-none transition-all duration-300"
       >
         {/* Brand Logo - Enlarged, crisp & responsive */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0" data-cursor="NK">
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div className="relative h-[54px] w-[135px] sm:h-[60px] sm:w-[150px] md:h-[68px] md:w-[175px] flex items-center transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/assets/images/nk-gradient-transparent.png"
@@ -85,7 +78,6 @@ export default function Navbar() {
             aria-label={mobileOpen ? 'Close Menu' : 'Open Menu'}
             onClick={() => setMobileOpen(!mobileOpen)}
             className="relative flex size-11 items-center justify-center lg:hidden rounded-sm border border-white/10 bg-white/5 hover:border-[var(--color-signal)]/50 transition-colors"
-            data-cursor="Menu"
           >
             <span
               className={`absolute h-0.5 w-6 bg-[var(--color-paper)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${

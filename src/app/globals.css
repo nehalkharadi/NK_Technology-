@@ -3,7 +3,7 @@
 @layer theme {
   :root {
     --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
+    --font-mono: ui-monospace, SFMono-Regular, monospace;
     --color-ink: #050505;
     --color-coal: #0a0a0a;
     --color-paper: #f5f5f2;
@@ -19,12 +19,32 @@
   }
 }
 
-/* Custom cursor behavior (Krutonic exact system) */
-html.has-cursor, html.has-cursor * {
+/* Custom cursor behavior */
+html.has-cursor:not(.cursor-natural),
+html.has-cursor:not(.cursor-natural) * {
   cursor: none !important;
 }
-html.has-cursor input, html.has-cursor textarea, html.has-cursor select {
+
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
   cursor: auto !important;
+}
+
+/* Restore natural browser arrow and hand pointer on header / navbar */
+html.has-cursor.cursor-natural,
+html.has-cursor.cursor-natural header,
+html.has-cursor.cursor-natural header * {
+  cursor: default !important;
+}
+
+html.has-cursor.cursor-natural a,
+html.has-cursor.cursor-natural a *,
+html.has-cursor.cursor-natural button,
+html.has-cursor.cursor-natural button *,
+html.has-cursor.cursor-natural [role="button"],
+html.has-cursor.cursor-natural [role="button"] * {
+  cursor: pointer !important;
 }
 
 /* Natural Organic Film Grain */
@@ -84,6 +104,8 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select {
   color: transparent;
   display: inline-block;
 }
+
+
 
 /* Typography Hierarchy */
 .display-xl {

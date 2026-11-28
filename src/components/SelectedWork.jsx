@@ -43,7 +43,7 @@ export default function SelectedWork() {
       <div className="gutter">
         {/* Section Header */}
         <div className="flex flex-col gap-4 pb-16 md:pb-24 border-b border-white/10">
-          <p className="label text-[var(--color-silver)]">[ 02 // Flagship Deployments ]</p>
+          <p className="label text-[var(--color-silver)]">[ 02 {'//'} Flagship Deployments ]</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 id="work-title" className="display-lg uppercase">
               <span className="text-dual-gradient">Engineered for real scale</span><span className="text-[var(--color-signal)]">.</span>
@@ -65,7 +65,7 @@ export default function SelectedWork() {
               <div className="lg:col-span-5 flex flex-col gap-6">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs font-semibold text-[var(--color-signal)]">
-                    {proj.id} //
+                    {proj.id} {'//'}
                   </span>
                   <span className="label text-[var(--color-mute)]">
                     {proj.category}
@@ -119,26 +119,6 @@ export default function SelectedWork() {
               </div>
             </article>
           ))}
-
-          {/* Bespoke Slot 04 Card */}
-          <div className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#070707] p-8 md:p-14 border border-dashed border-white/20">
-            <div className="lg:col-span-7 flex flex-col gap-4">
-              <span className="label text-[var(--color-signal)]">
-                [ Slot 04 // Open Engineering Sprint ]
-              </span>
-              <h3 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight">
-                <span className="text-dual-gradient">Your Custom System Belongs Here</span><span className="text-[var(--color-signal)]">.</span>
-              </h3>
-              <p className="text-sm md:text-base text-[var(--color-silver)] leading-relaxed max-w-xl">
-                Ready to replace manual friction with an automated software asset? We partner with ambitious organizations to architect tailor-made digital engines that scale.
-              </p>
-            </div>
-            <div className="lg:col-span-5 flex lg:justify-end">
-              <CutButton href="/contact" variant="primary" dataCursor="Claim">
-                Initiate Project
-              </CutButton>
-            </div>
-          </div>
         </div>
 
         {/* View All Button */}

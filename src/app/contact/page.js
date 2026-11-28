@@ -258,29 +258,26 @@ export default function ContactPage() {
               </p>
               <div className="flex flex-col gap-3 pt-2">
                 <a
-                  href="https://wa.me/919876543210"
+                  href="https://wa.me/919687306256"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="Chat"
                   className="p-3 bg-white/5 border border-white/10 hover:border-[var(--color-signal)] text-xs font-bold uppercase tracking-wider flex items-center justify-between text-[var(--color-paper)] transition-colors"
                 >
                   <span>Chat on WhatsApp</span>
                   <span className="text-[var(--color-signal)]">→</span>
                 </a>
                 <a
-                  href="tel:+919876543210"
-                  data-cursor="Call"
+                  href="tel:+919687306256"
                   className="p-3 bg-white/5 border border-white/10 hover:border-[var(--color-signal)] text-xs font-bold uppercase tracking-wider flex items-center justify-between text-[var(--color-paper)] transition-colors"
                 >
-                  <span>+91 98765 43210</span>
+                  <span>+91 9687306256</span>
                   <span className="text-[var(--color-signal)]">→</span>
                 </a>
                 <a
-                  href="mailto:contact@nktechnologies.in"
-                  data-cursor="Email"
+                  href="mailto:nehalkharadi658@gmail.com"
                   className="p-3 bg-white/5 border border-white/10 hover:border-[var(--color-signal)] text-xs font-bold uppercase tracking-wider flex items-center justify-between text-[var(--color-paper)] transition-colors"
                 >
-                  <span>contact@nktechnologies.in</span>
+                  <span>nehalkharadi658@gmail.com</span>
                   <span className="text-[var(--color-signal)]">→</span>
                 </a>
               </div>
