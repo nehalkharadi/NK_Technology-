@@ -39,10 +39,10 @@ export default function SelectedWork() {
   ];
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative bg-[var(--color-ink)] py-28 md:py-40 border-b border-white/10">
+    <section id="work" aria-labelledby="work-title" className="relative bg-[var(--color-ink)] py-16 sm:py-20 md:py-40 border-b border-white/10">
       <div className="gutter">
         {/* Section Header */}
-        <div className="flex flex-col gap-4 pb-16 md:pb-24 border-b border-white/10">
+        <div className="flex flex-col gap-4 pb-10 md:pb-24 border-b border-white/10">
           <p className="label text-[var(--color-silver)]">[ 02 {'//'} Flagship Deployments ]</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 id="work-title" className="display-lg uppercase">
@@ -59,7 +59,7 @@ export default function SelectedWork() {
           {projects.map((proj) => (
             <article
               key={proj.id}
-              className="group py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="group py-10 sm:py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center"
             >
               {/* Left Column: Details */}
               <div className="lg:col-span-5 flex flex-col gap-6">

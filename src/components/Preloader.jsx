@@ -88,7 +88,7 @@ export default function Preloader() {
                 initial={{ opacity: 0, y: 70, scale: 0.75, filter: 'blur(16px)' }}
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-block font-black text-white text-[clamp(6.5rem,20vw,14.5rem)] tracking-[-0.04em]"
+                className="inline-block font-black text-white text-[clamp(4.2rem,18vw,14.5rem)] tracking-[-0.04em]"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
               >
                 N
@@ -99,7 +99,7 @@ export default function Preloader() {
                 initial={{ opacity: 0, y: 70, scale: 0.75, filter: 'blur(16px)' }}
                 animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 transition={{ duration: 0.85, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-block font-black text-[var(--color-signal)] text-[clamp(6.5rem,20vw,14.5rem)] tracking-[-0.04em] drop-shadow-[0_0_45px_rgba(41,217,255,0.75)]"
+                className="inline-block font-black text-[var(--color-signal)] text-[clamp(4.2rem,18vw,14.5rem)] tracking-[-0.04em] drop-shadow-[0_0_45px_rgba(41,217,255,0.75)]"
                 style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
               >
                 K
@@ -111,7 +111,7 @@ export default function Preloader() {
               initial={{ opacity: 0, y: 35, letterSpacing: '0.35em', filter: 'blur(10px)' }}
               animate={{ opacity: 1, y: 0, letterSpacing: '0.2em', filter: 'blur(0px)' }}
               transition={{ duration: 0.85, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-1 sm:mt-2 font-black uppercase text-[clamp(1.4rem,4.4vw,3.35rem)] leading-none select-none flex items-center justify-center z-10"
+              className="mt-1 sm:mt-2 font-black uppercase text-[clamp(1.1rem,4.2vw,3.35rem)] leading-none select-none flex items-center justify-center z-10"
               style={{ fontFamily: 'var(--font-montserrat), sans-serif' }}
             >
               <span className="text-white">TECHNO</span>

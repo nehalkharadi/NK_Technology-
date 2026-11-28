@@ -95,13 +95,14 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown Panel */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-3 top-[80px] z-90 border border-white/15 bg-[#080808]/98 backdrop-blur-2xl p-6 shadow-2xl flex flex-col gap-6 animate-in fade-in slide-in-from-top-4 duration-300">
-          <ul className="flex flex-col gap-3">
+        <div className="lg:hidden fixed inset-x-3 top-[76px] z-90 border border-white/15 bg-[#080808]/98 backdrop-blur-2xl p-6 shadow-2xl flex flex-col gap-6 max-h-[calc(100dvh-90px)] overflow-y-auto animate-in fade-in slide-in-from-top-4 duration-300">
+          <ul className="flex flex-col gap-2">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`text-lg font-bold uppercase tracking-wider block py-2.5 border-b border-white/5 transition-colors ${
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-base sm:text-lg font-bold uppercase tracking-wider block py-2.5 border-b border-white/5 transition-colors ${
                     pathname === item.href ? 'text-[var(--color-signal)]' : 'text-[var(--color-paper)] hover:text-[var(--color-signal)]'
                   }`}
                 >
@@ -111,7 +112,12 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="pt-2">
-            <CutButton href="/contact" variant="primary" className="w-full justify-center">
+            <CutButton
+              href="/contact"
+              variant="primary"
+              className="w-full justify-center"
+              onClick={() => setMobileOpen(false)}
+            >
               Start a Project
             </CutButton>
           </div>

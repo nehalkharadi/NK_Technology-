@@ -44,10 +44,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-clip border-t border-white/10 bg-[var(--color-ink)] pt-20 pb-12 md:pt-32">
-      <div className="gutter flex flex-col gap-20">
+    <footer className="relative overflow-clip border-t border-white/10 bg-[var(--color-ink)] pt-16 pb-10 md:pt-32 md:pb-12">
+      <div className="gutter flex flex-col gap-12 md:gap-20">
         {/* Top 4-Column Links Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-12 items-start">
           {/* Col 1: Brand Info */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <Link href="/" className="inline-block" data-cursor="NK">
@@ -136,7 +136,7 @@ export default function Footer() {
           className="border-t border-white/10 pt-16 select-none overflow-hidden"
           aria-hidden="true"
         >
-          <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-7 lg:gap-9 text-[14.5vw] font-extrabold tracking-[-0.05em] leading-[0.75] uppercase text-center">
+          <div className="flex items-center justify-center gap-1.5 sm:gap-4 md:gap-7 lg:gap-9 text-[clamp(2.2rem,13.5vw,14.5rem)] font-extrabold tracking-[-0.05em] leading-[0.75] uppercase text-center">
             <motion.span
               style={{ x: nkX }}
               className="text-dual-gradient inline-block will-change-transform"

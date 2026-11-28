@@ -64,10 +64,10 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="pt-32 pb-24 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
       <div className="gutter">
         {/* Header */}
-        <div className="flex flex-col gap-6 pb-20 border-b border-white/10">
+        <div className="flex flex-col gap-6 pb-12 md:pb-20 border-b border-white/10">
           <p className="label text-[var(--color-signal)]">[ Capabilities & Architecture ]</p>
           <h1 className="display-lg uppercase">
             <span className="text-dual-gradient">Services Overview</span><span className="text-[var(--color-signal)]">.</span>

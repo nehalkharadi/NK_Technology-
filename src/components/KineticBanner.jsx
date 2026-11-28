@@ -19,7 +19,7 @@ export default function KineticBanner() {
     <section
       ref={bannerRef}
       aria-label="High-velocity digital engineering"
-      className="relative overflow-clip bg-[var(--color-ink)] py-28 md:py-44 border-b border-white/10"
+      className="relative overflow-clip bg-[var(--color-ink)] py-16 sm:py-24 md:py-44 border-b border-white/10"
     >
       <div className="gutter flex flex-col gap-8 text-center select-none overflow-hidden">
         <p className="label text-[var(--color-signal)]">

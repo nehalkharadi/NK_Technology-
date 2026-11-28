@@ -48,10 +48,10 @@ export default function WorkPage() {
   const filtered = activeFilter === 'All' ? projects : projects.filter((p) => p.cat === activeFilter);
 
   return (
-    <div className="pt-32 pb-24 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
       <div className="gutter">
         {/* Header */}
-        <div className="flex flex-col gap-6 pb-16 border-b border-white/10">
+        <div className="flex flex-col gap-6 pb-12 md:pb-16 border-b border-white/10">
           <p className="label text-[var(--color-signal)]">[ Portfolio & Case Studies ]</p>
           <h1 className="display-lg uppercase">
             <span className="text-dual-gradient">Selected Work</span><span className="text-[var(--color-signal)]">.</span>
@@ -82,7 +82,7 @@ export default function WorkPage() {
         {/* Projects List */}
         <div className="flex flex-col divide-y divide-white/10">
           {filtered.map((proj) => (
-            <article key={proj.id} className="py-20 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <article key={proj.id} className="py-10 sm:py-16 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
               <div className="lg:col-span-5 flex flex-col gap-6">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-sm font-bold text-[var(--color-signal)]">

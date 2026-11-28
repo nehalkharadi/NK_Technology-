@@ -62,8 +62,8 @@ export default function ProcessPage() {
   ];
 
   return (
-    <div className="pt-32 pb-24 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
-      <div className="gutter flex flex-col gap-24">
+    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+      <div className="gutter flex flex-col gap-12 md:gap-24">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-4xl">
           <p className="label text-[var(--color-signal)]">[ Engineering Methodology ]</p>

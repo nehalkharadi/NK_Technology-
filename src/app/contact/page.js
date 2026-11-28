@@ -55,8 +55,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-32 pb-24 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
-      <div className="gutter flex flex-col gap-24">
+    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+      <div className="gutter flex flex-col gap-12 md:gap-24">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-4xl">
           <p className="label text-[var(--color-signal)]">[ Start A Project ]</p>
@@ -71,7 +71,7 @@ export default function ContactPage() {
         {/* Main 2-Column Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Left Column: Interactive Scope Form */}
-          <div className="lg:col-span-8 bg-[var(--color-coal)] p-8 md:p-14 border border-white/10">
+          <div className="lg:col-span-8 bg-[var(--color-coal)] p-5 sm:p-8 md:p-14 border border-white/10">
             {submitted ? (
               <div className="py-16 flex flex-col items-center text-center gap-6 animate-in fade-in duration-500">
                 <span className="size-16 rounded-full bg-[var(--color-signal)]/20 border border-[var(--color-signal)] flex items-center justify-center text-[var(--color-signal)] text-2xl font-bold">

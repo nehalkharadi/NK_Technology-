@@ -83,7 +83,7 @@ export default function Hero() {
             style={{ x: heroX1 }}
             className="gutter block will-change-transform"
           >
-            <span className="text-[13.2vw] leading-[0.8] font-extrabold tracking-[-0.045em] text-dual-gradient">
+            <span className="text-[clamp(2.5rem,12vw,13.2vw)] leading-[0.8] font-extrabold tracking-[-0.045em] text-dual-gradient">
               Engineering
             </span>
           </motion.div>
@@ -97,7 +97,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             style={{ x: heroX2 }}
-            className="gutter flex justify-end gap-[0.22em] text-[13.2vw] leading-[0.8] font-extrabold tracking-[-0.045em] will-change-transform"
+            className="gutter flex justify-end gap-[0.22em] text-[clamp(2.5rem,12vw,13.2vw)] leading-[0.8] font-extrabold tracking-[-0.045em] will-change-transform"
           >
             <span
               className="text-outline select-none"

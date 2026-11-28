@@ -11,8 +11,8 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="pt-32 pb-24 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
-      <div className="gutter flex flex-col gap-24">
+    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+      <div className="gutter flex flex-col gap-12 md:gap-24">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-4xl">
           <p className="label text-[var(--color-signal)]">[ About NK Technologies ]</p>
@@ -25,7 +25,7 @@ export default function AboutPage() {
         </div>
 
         {/* Narrative Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-b border-white/10 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 border-t border-b border-white/10 py-12 md:py-20">
           <div className="lg:col-span-5 flex flex-col gap-4">
             <span className="label text-[var(--color-mute)]">[ The Philosophy ]</span>
             <h2 className="text-2xl md:text-4xl font-extrabold uppercase text-[var(--color-paper)]">

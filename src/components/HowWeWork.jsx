@@ -25,10 +25,10 @@ export default function HowWeWork() {
   ];
 
   return (
-    <section aria-labelledby="process-title" className="relative bg-[var(--color-coal)] py-28 md:py-40 border-b border-white/10">
+    <section aria-labelledby="process-title" className="relative bg-[var(--color-coal)] py-16 sm:py-24 md:py-40 border-b border-white/10">
       <div className="gutter">
         {/* Header */}
-        <div className="flex flex-col gap-6 pb-20 border-b border-white/10">
+        <div className="flex flex-col gap-6 pb-10 md:pb-20 border-b border-white/10">
           <p className="label text-[var(--color-silver)]">[ 05 // Execution Methodology ]</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 id="process-title" className="display-lg uppercase">
@@ -41,11 +41,11 @@ export default function HowWeWork() {
         </div>
 
         {/* 4 Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 md:pt-16">
           {steps.map((step) => (
             <div
               key={step.num}
-              className="flex flex-col justify-between p-8 bg-[var(--color-ink)] border border-white/10 hover:border-[var(--color-signal)]/50 transition-colors duration-300 min-h-[300px]"
+              className="flex flex-col justify-between p-6 sm:p-8 bg-[var(--color-ink)] border border-white/10 hover:border-[var(--color-signal)]/50 transition-colors duration-300 min-h-[220px] md:min-h-[300px]"
             >
               <div className="flex flex-col gap-6">
                 <span className="font-mono text-sm font-bold text-[var(--color-signal)]">

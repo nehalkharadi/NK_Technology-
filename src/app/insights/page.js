@@ -31,8 +31,8 @@ export default function InsightsPage() {
   ];
 
   return (
-    <div className="pt-32 pb-24 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
-      <div className="gutter flex flex-col gap-24">
+    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+      <div className="gutter flex flex-col gap-12 md:gap-24">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-4xl">
           <p className="label text-[var(--color-signal)]">[ Engineering Perspectives ]</p>
@@ -47,7 +47,7 @@ export default function InsightsPage() {
         {/* Articles List */}
         <div className="flex flex-col divide-y divide-white/10">
           {articles.map((art) => (
-            <article key={art.id} className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <article key={art.id} className="py-10 sm:py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
               <div className="lg:col-span-3 flex flex-col gap-2">
                 <span className="font-mono text-sm font-bold text-[var(--color-signal)]">{art.id} {'//'}</span>
                 <span className="label text-[var(--color-mute)]">{art.tag}</span>

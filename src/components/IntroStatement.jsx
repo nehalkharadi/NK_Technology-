@@ -70,9 +70,9 @@ export default function IntroStatement() {
       {/* ======================================================== */}
       <div
         ref={stage1Ref}
-        className="min-h-[85vh] md:min-h-screen flex flex-col justify-center gutter py-20 md:py-32 relative border-b border-white/5"
+        className="min-h-[75vh] md:min-h-screen flex flex-col justify-center gutter py-16 sm:py-20 md:py-32 relative border-b border-white/5"
       >
-        <div className="flex items-center justify-between mb-8 md:mb-14">
+        <div className="flex items-center justify-between mb-6 md:mb-14">
           <p className="label text-[var(--color-silver)]">
             [ 02 {'//'} Engineering Philosophy ]
           </p>
@@ -84,7 +84,7 @@ export default function IntroStatement() {
         {/* Big Headline - Massive, commanding typography */}
         <h2
           id="intro-title"
-          className="text-[clamp(3.2rem,8.4vw,8.5rem)] font-extrabold tracking-[-0.04em] leading-[0.92] relative z-20 uppercase select-none flex flex-col gap-3 md:gap-5"
+          className="text-[clamp(2.1rem,7.5vw,8.5rem)] font-extrabold tracking-[-0.04em] leading-[0.92] relative z-20 uppercase select-none flex flex-col gap-2.5 md:gap-5"
         >
           {/* Line 1: We don't just - Slides Right on Scroll */}
           <motion.div style={{ x: headX1 }} className="block will-change-transform">
@@ -94,7 +94,7 @@ export default function IntroStatement() {
           </motion.div>
 
           {/* Line 2: write code. - Slides Left on Scroll */}
-          <motion.div style={{ x: headX2 }} className="block pl-4 sm:pl-10 md:pl-20 will-change-transform">
+          <motion.div style={{ x: headX2 }} className="block pl-3 sm:pl-10 md:pl-20 will-change-transform">
             <span className="text-dual-gradient inline-block">
               write code<span className="text-[var(--color-signal)]">.</span>
             </span>
@@ -108,7 +108,7 @@ export default function IntroStatement() {
       {/* ======================================================== */}
       <div
         ref={stage2Ref}
-        className="min-h-[90vh] md:min-h-screen flex flex-col justify-center py-20 md:py-32 select-none overflow-hidden relative border-b border-white/5"
+        className="min-h-[80vh] md:min-h-screen flex flex-col justify-center py-16 sm:py-20 md:py-32 select-none overflow-hidden relative border-b border-white/5"
         aria-hidden="true"
       >
         <div className="gutter flex items-center justify-between mb-6 md:mb-12">
@@ -120,11 +120,11 @@ export default function IntroStatement() {
           </span>
         </div>
 
-        <div className="flex flex-col gap-2 md:gap-4 px-6 sm:px-10 md:px-16">
+        <div className="flex flex-col gap-2 md:gap-4 px-4 sm:px-8 md:px-16">
           {/* Row 1: DISCOVER. converges from left to center */}
           <motion.div
             style={{ x: x1 }}
-            className="text-[clamp(3.6rem,9.2vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-outline [--stroke-c:rgba(245,245,242,0.7)] [--stroke-w:1.5px] md:[--stroke-w:2.5px]"
+            className="text-[clamp(2rem,7.8vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-outline [--stroke-c:rgba(245,245,242,0.7)] [--stroke-w:1.25px] md:[--stroke-w:2.5px]"
           >
             <span className="inline-block">
               Discover<span>.</span>
@@ -134,7 +134,7 @@ export default function IntroStatement() {
           {/* Row 2: ARCHITECT. converges from right to center */}
           <motion.div
             style={{ x: x2 }}
-            className="text-[clamp(3.6rem,9.2vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-right text-dual-gradient"
+            className="text-[clamp(2rem,7.8vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-right text-dual-gradient"
           >
             <span className="inline-block">
               Architect<span className="text-[var(--color-signal)]">.</span>
@@ -144,7 +144,7 @@ export default function IntroStatement() {
           {/* Row 3: OPTIMIZE. converges from left to center */}
           <motion.div
             style={{ x: x3 }}
-            className="text-[clamp(3.6rem,9.2vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-outline [--stroke-c:rgba(245,245,242,0.7)] [--stroke-w:1.5px] md:[--stroke-w:2.5px]"
+            className="text-[clamp(2rem,7.8vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-outline [--stroke-c:rgba(245,245,242,0.7)] [--stroke-w:1.25px] md:[--stroke-w:2.5px]"
           >
             <span className="inline-block">
               Optimize<span>.</span>
@@ -154,7 +154,7 @@ export default function IntroStatement() {
           {/* Row 4: SCALE. converges from right to center */}
           <motion.div
             style={{ x: x4 }}
-            className="text-[clamp(3.6rem,9.2vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-right text-outline [--stroke-c:rgba(245,245,242,0.7)] [--stroke-w:1.5px] md:[--stroke-w:2.5px]"
+            className="text-[clamp(2rem,7.8vw,9.2rem)] leading-[0.92] font-extrabold tracking-[-0.045em] whitespace-nowrap uppercase will-change-transform text-right text-outline [--stroke-c:rgba(245,245,242,0.7)] [--stroke-w:1.25px] md:[--stroke-w:2.5px]"
           >
             <span className="inline-block">
               Scale<span>.</span>
@@ -169,9 +169,9 @@ export default function IntroStatement() {
       {/* ======================================================== */}
       <div
         ref={stage3Ref}
-        className="min-h-[85vh] md:min-h-screen flex flex-col justify-center gutter py-20 md:py-32 relative"
+        className="min-h-[75vh] md:min-h-screen flex flex-col justify-center gutter py-16 sm:py-20 md:py-32 relative"
       >
-        <div className="flex items-center justify-between mb-8 md:mb-14">
+        <div className="flex items-center justify-between mb-6 md:mb-14">
           <span className="label text-[var(--color-silver)]">
             [ Built For Scale ]
           </span>
@@ -180,8 +180,8 @@ export default function IntroStatement() {
           </span>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-12 items-end">
-          <div className="text-[clamp(3.2rem,8.4vw,8.5rem)] font-extrabold tracking-[-0.04em] leading-[0.92] relative z-20 uppercase lg:col-span-12 select-none flex flex-col gap-3 md:gap-5">
+        <div className="grid gap-8 lg:grid-cols-12 items-end">
+          <div className="text-[clamp(2.1rem,7.5vw,8.5rem)] font-extrabold tracking-[-0.04em] leading-[0.92] relative z-20 uppercase lg:col-span-12 select-none flex flex-col gap-2.5 md:gap-5">
             {/* Sub-line 1 */}
             <motion.div style={{ x: botX1 }} className="block will-change-transform">
               <span className="text-dual-gradient inline-block">

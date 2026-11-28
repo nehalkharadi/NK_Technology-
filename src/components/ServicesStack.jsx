@@ -95,7 +95,7 @@ export default function ServicesStack() {
       style={{ height: '420vh' }}
     >
       {/* Pinned Viewport Container */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-24 pb-8 md:pt-28 md:pb-12 z-20">
+      <div className="sticky top-0 min-h-[100dvh] md:h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-20 pb-5 md:pt-28 md:pb-12 z-20">
         
         {/* Top Header Bar with Live Indicator Ticks */}
         <div className="gutter flex items-center justify-between border-b border-white/10 pb-5 z-20">
@@ -207,7 +207,7 @@ export default function ServicesStack() {
 
         {/* Bottom Interactive Spec Deck (Synchronized with active index) */}
         <div className="gutter z-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end bg-[#080808]/90 backdrop-blur-md border border-white/10 p-6 md:p-8 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-end bg-[#080808]/90 backdrop-blur-md border border-white/10 p-4 sm:p-6 md:p-8 relative">
             
             {/* Top Accent Line */}
             <div

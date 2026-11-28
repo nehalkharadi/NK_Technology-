@@ -27,11 +27,11 @@ export default function WhyUsLight() {
   return (
     <section
       aria-labelledby="why-title"
-      className="relative bg-[var(--color-paper)] text-[var(--color-ink)] py-28 md:py-40 select-none"
+      className="relative bg-[var(--color-paper)] text-[var(--color-ink)] py-16 sm:py-24 md:py-40 select-none"
     >
       <div className="gutter">
         {/* Header */}
-        <header className="pb-16 md:pb-24 border-b border-[#050505]/15">
+        <header className="pb-10 md:pb-24 border-b border-[#050505]/15">
           <p className="label mb-4 text-[#777b82]">[ 06 // The Studio Standard ]</p>
           <h2 id="why-title" className="display-lg uppercase text-[#050505]">
             Focused talent<span className="text-[#00beea]">.</span> Relentless execution<span className="text-[#00beea]">.</span>
@@ -43,7 +43,7 @@ export default function WhyUsLight() {
           {points.map((pt, i) => (
             <div
               key={i}
-              className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+              className="py-8 sm:py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 items-start"
             >
               <div className="lg:col-span-3">
                 <p className="label font-mono text-sm text-[#777b82]">{pt.num}</p>

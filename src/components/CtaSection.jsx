@@ -6,7 +6,7 @@ export default function CtaSection() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="relative overflow-clip bg-[var(--color-ink)] py-32 md:py-48 border-b border-white/10"
+      className="relative overflow-clip bg-[var(--color-ink)] py-16 sm:py-24 md:py-48 border-b border-white/10"
     >
       <div className="gutter flex flex-col items-center text-center gap-8">
         <p className="label text-[var(--color-signal)]">[ Next Step ]</p>
@@ -31,7 +31,7 @@ export default function CtaSection() {
           <a
             href="mailto:nehalkharadi658@gmail.com"
             data-cursor="Email"
-            className="text-xs font-bold uppercase tracking-widest text-[var(--color-silver)] hover:text-[var(--color-paper)] transition-colors px-6 py-4"
+            className="text-xs font-bold uppercase tracking-widest text-[var(--color-silver)] hover:text-[var(--color-paper)] transition-colors px-3 py-3 sm:px-6 sm:py-4 break-all sm:break-normal text-center"
           >
             nehalkharadi658@gmail.com
           </a>

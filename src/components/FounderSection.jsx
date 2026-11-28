@@ -6,9 +6,9 @@ export default function FounderSection() {
   return (
     <section
       aria-labelledby="about-studio-title"
-      className="relative overflow-clip bg-[var(--color-ink)] py-28 md:py-40 border-b border-white/10"
+      className="relative overflow-clip bg-[var(--color-ink)] py-16 sm:py-24 md:py-40 border-b border-white/10"
     >
-      <div className="gutter grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="gutter grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
         <div className="lg:col-span-5 flex flex-col gap-6">
           <p className="label text-[var(--color-silver)]">[ About The Studio ]</p>
           <h2 id="about-studio-title" className="display-md uppercase">
