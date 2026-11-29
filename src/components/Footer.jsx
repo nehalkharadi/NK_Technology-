@@ -162,7 +162,7 @@ export default function Footer() {
 
         {/* Bottom Meta & Copyright Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/5 pt-8 text-xs text-[var(--color-mute)]">
-          <p>© 2026 NK Technologies. All rights reserved. Technology in motion.</p>
+          <p>© 2026 NK Technologies. All rights reserved  Founded & Built by the Founder of NK-Tech.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[var(--color-silver)] transition-colors">
               Privacy Policy

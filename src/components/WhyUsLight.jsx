@@ -140,36 +140,12 @@ export default function WhyUsLight() {
             </h2>
           </div>
 
-          {/* Stepper + Ticks + Up/Down Arrows */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          {/* Stepper + Up/Down Arrows */}
+          <div className="flex items-center gap-3 sm:gap-4">
             <div className="font-mono text-xs sm:text-sm text-[#777b82] tracking-wider">
               <span className="text-[#00beea] font-bold">0{activeIdx + 1}</span>
               <span className="mx-1">/</span>
               <span>0{points.length}</span>
-            </div>
-
-            {/* 4 Step Ticks */}
-            <div className="flex items-center gap-1.5 md:gap-2">
-              {points.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => jumpToPoint(idx)}
-                  className="group relative h-7 w-1.5 md:h-8 md:w-2 bg-[#050505]/10 overflow-hidden transition-all duration-300 hover:bg-[#050505]/20"
-                  aria-label={`Jump to point ${idx + 1}`}
-                >
-                  <div
-                    className={`absolute inset-0 transition-all duration-300 ${
-                      activeIdx === idx
-                        ? 'bg-[#00beea] scale-y-100 shadow-[0_0_10px_#00beea]'
-                        : activeIdx > idx
-                        ? 'bg-[#050505]/40 scale-y-100'
-                        : 'scale-y-0 bg-transparent'
-                    }`}
-                    style={{ transformOrigin: 'top' }}
-                  />
-                </button>
-              ))}
             </div>
 
             {/* Up / Down Navigation Buttons */}
@@ -258,10 +234,6 @@ export default function WhyUsLight() {
                 <span className="hidden md:inline text-[0.6875rem]">{p.badge}</span>
               </button>
             ))}
-          </div>
-
-          <div className="text-[0.6875rem] font-mono text-[#777b82]">
-            [ SCROLL VERTICALLY // UP-DOWN TRANSITION {activeIdx + 1} OF 4 ]
           </div>
         </div>
       </div>
