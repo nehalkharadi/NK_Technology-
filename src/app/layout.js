@@ -55,7 +55,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${montserrat.variable} bg-[#050505] text-[#f5f5f2] scroll-smooth`}>
+    <html lang="en" className={`${montserrat.variable} bg-[#050505] text-[#f5f5f2]`}>
       <body className="min-h-screen bg-[var(--color-ink)] text-[var(--color-paper)] antialiased relative selection:bg-[var(--color-signal)] selection:text-[#050505] grain">
         <Preloader />
         <SmoothScroll>

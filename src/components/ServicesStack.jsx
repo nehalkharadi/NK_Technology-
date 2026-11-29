@@ -1,9 +1,8 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
 import Link from 'next/link';
-import CutButton from './CutButton';
 
 export default function ServicesStack() {
   const containerRef = useRef(null);
@@ -57,7 +56,7 @@ export default function ServicesStack() {
     },
   ];
 
-  // Track scroll through the 450vh container
+  // Track scroll through the 520vh container
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -65,26 +64,50 @@ export default function ServicesStack() {
 
   // Smooth out the progress for silky 60fps animations
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
+    stiffness: 90,
     damping: 24,
     restDelta: 0.001,
   });
 
   // Horizontal motion of the giant words reel as you scroll
-  // Moves from 0% to -68% across the 5 giant titles
-  const reelX = useTransform(smoothProgress, [0, 1], ['2%', '-66%']);
+  // Smoothly guides each of the 5 giant titles through the center
+  const reelX = useTransform(
+    smoothProgress,
+    [0, 0.22, 0.48, 0.74, 1],
+    ['2%', '-18%', '-38%', '-58%', '-78%']
+  );
 
-  // Sync active index based on scroll position
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', (latest) => {
-      const step = Math.min(
-        capabilities.length - 1,
-        Math.floor(latest * capabilities.length)
-      );
-      setActiveIndex(step);
+  // Sync active index based on smoothed scroll position with strict clamping
+  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+    if (typeof latest !== 'number' || isNaN(latest)) return;
+    const rawStep = Math.floor(latest * capabilities.length);
+    const clampedStep = Math.max(0, Math.min(capabilities.length - 1, rawStep));
+    setActiveIndex(clampedStep);
+  });
+
+  const jumpToCapability = (idx) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const top = scrollTop + rect.top;
+    const scrollableDist = rect.height - window.innerHeight;
+    const targetFraction = idx / (capabilities.length - 1);
+    window.scrollTo({
+      top: top + targetFraction * scrollableDist,
+      behavior: 'smooth',
     });
-    return () => unsubscribe();
-  }, [scrollYProgress, capabilities.length]);
+  };
+
+  const handlePrev = () => {
+    if (activeIndex > 0) jumpToCapability(activeIndex - 1);
+  };
+
+  const handleNext = () => {
+    if (activeIndex < capabilities.length - 1) jumpToCapability(activeIndex + 1);
+  };
+
+  const safeIndex = Math.max(0, Math.min(capabilities.length - 1, activeIndex || 0));
+  const currentCap = capabilities[safeIndex] || capabilities[0];
 
   return (
     <section
@@ -92,77 +115,99 @@ export default function ServicesStack() {
       id="capabilities"
       aria-labelledby="services-title"
       className="relative bg-[var(--color-ink)] text-[var(--color-paper)]"
-      style={{ height: '420vh' }}
+      style={{ height: '520vh' }}
     >
-      {/* Pinned Viewport Container */}
-      <div className="sticky top-0 min-h-[100dvh] md:h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-20 pb-5 md:pt-28 md:pb-12 z-20">
+      {/* Pinned Viewport Container - Strictly bound to 100dvh/max-h-screen */}
+      <div className="sticky top-0 h-[100dvh] max-h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-16 pb-2 sm:pt-20 sm:pb-6 md:pt-24 md:pb-8 z-20">
         
-        {/* Top Header Bar with Live Indicator Ticks */}
-        <div className="gutter flex items-center justify-between border-b border-white/10 pb-5 z-20">
-          <div className="flex items-center gap-4">
-            <span className="label text-[var(--color-silver)]">
-              [ 03 {'//'} Core Capabilities ]
+        {/* Top Header Bar with Live Indicator Ticks & Arrow Controls */}
+        <div className="gutter flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-4 z-20 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+            <span className="label text-[var(--color-silver)] text-[0.6875rem] sm:text-xs whitespace-nowrap">
+              [ 03 // <span className="hidden xs:inline">Core </span>Capabilities ]
             </span>
-            <span className="hidden sm:inline text-xs font-mono text-[var(--color-mute)]">
-              {'//'} Scroll to explore architecture
+            <span className="hidden md:inline text-xs font-mono text-[var(--color-mute)] truncate">
+              {'//'} Scroll to explore all 5 architecture modules
             </span>
           </div>
 
-          {/* 5 Step Indicator Ticks */}
-          <div className="flex items-center gap-2" aria-label="Capabilities progress indicator">
-            {capabilities.map((_, idx) => (
+          {/* Stepper + 5 Step Indicator Ticks + Prev/Next Buttons */}
+          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0" aria-label="Capabilities progress indicator">
+            <div className="font-mono text-xs text-[var(--color-mute)] tracking-wider">
+              <span className="text-[var(--color-signal)] font-bold">0{safeIndex + 1}</span>
+              <span className="mx-1">/</span>
+              <span>0{capabilities.length}</span>
+            </div>
+
+            {/* 5 Ticks */}
+            <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2">
+              {capabilities.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => jumpToCapability(idx)}
+                  className="group relative h-5 w-1 sm:h-7 sm:w-1.5 md:h-8 md:w-2 bg-white/15 overflow-hidden transition-all duration-300 hover:bg-white/30"
+                  aria-label={`Jump to capability ${idx + 1}`}
+                >
+                  <div
+                    className={`absolute inset-0 transition-all duration-300 ${
+                      safeIndex === idx
+                        ? 'bg-[var(--color-signal)] scale-y-100 shadow-[0_0_12px_var(--color-signal)]'
+                        : safeIndex > idx
+                        ? 'bg-white/40 scale-y-100'
+                        : 'scale-y-0 bg-transparent'
+                    }`}
+                    style={{ transformOrigin: 'top' }}
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Quick Prev / Next Controls */}
+            <div className="hidden sm:flex items-center gap-1">
               <button
-                key={idx}
                 type="button"
-                onClick={() => {
-                  if (containerRef.current) {
-                    const top = containerRef.current.offsetTop;
-                    const height = containerRef.current.offsetHeight - window.innerHeight;
-                    window.scrollTo({
-                      top: top + (idx / (capabilities.length - 1)) * height,
-                      behavior: 'smooth',
-                    });
-                  }
-                }}
-                className="group relative h-8 w-1.5 md:h-9 md:w-2 bg-white/15 overflow-hidden transition-all duration-300"
-                aria-label={`Jump to capability ${idx + 1}`}
+                onClick={handlePrev}
+                disabled={activeIndex === 0}
+                aria-label="Previous capability"
+                className="size-7 flex items-center justify-center border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-[var(--color-signal)] transition-colors disabled:opacity-30 disabled:pointer-events-none text-xs"
               >
-                <div
-                  className={`absolute inset-0 transition-all duration-300 ${
-                    activeIndex === idx
-                      ? 'bg-[var(--color-signal)] scale-y-100 shadow-[0_0_12px_var(--color-signal)]'
-                      : activeIndex > idx
-                      ? 'bg-white/40 scale-y-100'
-                      : 'scale-y-0 bg-transparent'
-                  }`}
-                  style={{ transformOrigin: 'top' }}
-                />
+                ←
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={handleNext}
+                disabled={activeIndex === capabilities.length - 1}
+                aria-label="Next capability"
+                className="size-7 flex items-center justify-center border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-[var(--color-signal)] transition-colors disabled:opacity-30 disabled:pointer-events-none text-xs"
+              >
+                →
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Middle Stage: Giant Words Sliding Horizontally To The Side On Scroll */}
-        <div className="relative my-auto w-full overflow-hidden select-none py-6 md:py-10">
+        <div className="relative w-full overflow-hidden select-none py-2 sm:py-6 md:py-10 my-2 sm:my-auto shrink-0">
           {/* Subtle Background Ghost Line Indicator */}
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/5 pointer-events-none" />
 
           {/* Horizontal Sliding Words Reel */}
           <motion.div
             style={{ x: reelX }}
-            className="flex items-center gap-8 md:gap-16 w-max will-change-transform cursor-grab active:cursor-grabbing pl-4 md:pl-10"
+            className="flex items-center gap-6 sm:gap-10 md:gap-16 w-max will-change-transform cursor-grab active:cursor-grabbing pl-3 sm:pl-6 md:pl-10"
           >
             {capabilities.map((cap, idx) => {
-              const isActive = activeIndex === idx;
+              const isActive = safeIndex === idx;
 
               return (
                 <div
                   key={cap.num}
-                  className="flex items-baseline gap-4 md:gap-8 transition-opacity duration-500"
+                  className="flex items-baseline gap-3 sm:gap-6 md:gap-8 transition-opacity duration-500"
                 >
                   {/* Category Index Number */}
                   <span
-                    className={`font-mono text-xl md:text-3xl font-bold transition-colors duration-500 ${
+                    className={`font-mono text-lg sm:text-2xl md:text-3xl font-bold transition-colors duration-500 ${
                       isActive
                         ? 'text-[var(--color-signal)]'
                         : 'text-white/20'
@@ -173,7 +218,7 @@ export default function ServicesStack() {
 
                   {/* Giant Title */}
                   <h3
-                    className={`text-[15vw] md:text-[11vw] font-black leading-none uppercase tracking-[-0.05em] whitespace-nowrap transition-all duration-500 ${
+                    className={`text-[13vw] sm:text-[13vw] md:text-[11vw] font-black leading-none uppercase tracking-[-0.05em] whitespace-nowrap transition-all duration-500 ${
                       isActive
                         ? 'text-dual-gradient scale-100 drop-shadow-[0_10px_30px_rgba(41,217,255,0.15)]'
                         : 'text-outline opacity-35 scale-95 hover:opacity-60'
@@ -194,7 +239,7 @@ export default function ServicesStack() {
 
                   {/* Separator Asterisk */}
                   <span
-                    className="text-[8vw] md:text-[5vw] text-[var(--color-signal)]/40 px-4 md:px-8 select-none"
+                    className="text-[6vw] sm:text-[7vw] md:text-[5vw] text-[var(--color-signal)]/40 px-3 sm:px-6 md:px-8 select-none"
                     aria-hidden="true"
                   >
                     ✦
@@ -206,70 +251,70 @@ export default function ServicesStack() {
         </div>
 
         {/* Bottom Interactive Spec Deck (Synchronized with active index) */}
-        <div className="gutter z-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-end bg-[#080808]/90 backdrop-blur-md border border-white/10 p-4 sm:p-6 md:p-8 relative">
+        <div className="gutter z-20 pb-1 sm:pb-2 flex-1 flex flex-col justify-end sm:flex-initial">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 md:gap-6 items-end bg-[#080808]/95 backdrop-blur-md border border-white/10 p-3.5 sm:p-6 md:p-8 relative">
             
             {/* Top Accent Line */}
             <div
               className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[var(--color-signal)] to-transparent transition-all duration-500"
               style={{
-                width: `${((activeIndex + 1) / capabilities.length) * 100}%`,
+                width: `${((safeIndex + 1) / capabilities.length) * 100}%`,
               }}
             />
 
-            {/* Left Column: Number & Title */}
-            <div className="lg:col-span-5 flex flex-col gap-2">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-[var(--color-signal)] tracking-widest">
-                  [ STEP {capabilities[activeIndex].num} OF 05 ]
+            {/* Left Column: Number, Title & Description */}
+            <div className="lg:col-span-5 flex flex-col gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <span className="font-mono text-[0.65rem] sm:text-xs font-bold text-[var(--color-signal)] tracking-widest">
+                  [ STEP {currentCap.num} OF 05 ]
                 </span>
                 <span className="size-1.5 rounded-full bg-[var(--color-signal)] animate-ping" />
               </div>
 
-              <h4 className="text-xl md:text-3xl font-extrabold uppercase tracking-tight text-[var(--color-paper)]">
-                {capabilities[activeIndex].title}
+              <h4 className="text-base sm:text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-[var(--color-paper)]">
+                {currentCap.title}
               </h4>
 
-              <p className="text-xs md:text-sm text-[var(--color-silver)] leading-relaxed pt-1">
-                {capabilities[activeIndex].desc}
+              <p className="text-[0.8125rem] sm:text-sm text-[var(--color-silver)] leading-relaxed pt-0.5 sm:pt-1">
+                {currentCap.desc}
               </p>
             </div>
 
-            {/* Center Column: Feature Tags */}
-            <div className="lg:col-span-4 flex flex-col gap-3">
-              <p className="label text-[var(--color-mute)]">
+            {/* Center Column: Feature Tags & Impact */}
+            <div className="lg:col-span-4 flex flex-col gap-2 sm:gap-3">
+              <p className="label text-[var(--color-mute)] hidden sm:block">
                 Key Engineering Highlights
               </p>
-              <div className="flex flex-wrap gap-2">
-                {capabilities[activeIndex].features.map((feat, i) => (
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                {currentCap.features.map((feat, i) => (
                   <span
                     key={i}
-                    className="text-[0.6875rem] font-semibold uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/10 text-[var(--color-silver)]"
+                    className="text-[0.625rem] sm:text-[0.6875rem] font-semibold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 bg-white/5 border border-white/10 text-[var(--color-silver)] inline-block"
                   >
                     {feat}
                   </span>
                 ))}
               </div>
-              <div className="flex items-center gap-2 pt-1 text-xs font-mono text-[var(--color-signal)]">
+              <div className="flex items-center gap-2 text-[0.7rem] sm:text-xs font-mono text-[var(--color-signal)]">
                 <span>⚡ Impact:</span>
                 <span className="text-[var(--color-paper)] font-semibold">
-                  {capabilities[activeIndex].metric}
+                  {currentCap.metric}
                 </span>
               </div>
             </div>
 
             {/* Right Column: Interactive Link & Navigation */}
-            <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4">
+            <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-1.5 lg:pt-0 border-t border-white/5 lg:border-t-0">
               <Link
-                href={capabilities[activeIndex].href}
+                href={currentCap.href}
                 data-cursor="Explore"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-paper)] hover:text-[var(--color-signal)] transition-colors border-b border-[var(--color-signal)] pb-1"
+                className="inline-flex items-center gap-1.5 sm:gap-2 text-[0.7rem] sm:text-xs font-bold uppercase tracking-widest text-[var(--color-paper)] hover:text-[var(--color-signal)] transition-colors border-b border-[var(--color-signal)] pb-0.5"
               >
                 Deep-Dive Capability →
               </Link>
 
-              <div className="text-[0.6875rem] font-mono text-[var(--color-mute)]">
-                Scroll down to advance [{activeIndex + 1}/5]
+              <div className="text-[0.65rem] sm:text-[0.6875rem] font-mono text-[var(--color-mute)]">
+                Scroll down [{safeIndex + 1}/5]
               </div>
             </div>
           </div>

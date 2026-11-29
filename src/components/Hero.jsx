@@ -84,7 +84,7 @@ export default function Hero() {
             className="gutter block will-change-transform"
           >
             <span className="text-[clamp(2.5rem,12vw,13.2vw)] leading-[0.8] font-extrabold tracking-[-0.045em] text-dual-gradient">
-              Engineering
+              BUILDING
             </span>
           </motion.div>
 
@@ -107,10 +107,10 @@ export default function Hero() {
                 '--stroke-w': '1.5px',
               }}
             >
-              In
+              THE
             </span>
             <span className="text-dual-gradient">
-              Motion<span className="text-[var(--color-signal)]">.</span>
+              FUTURE<span className="text-[var(--color-signal)]">.</span>
             </span>
           </motion.div>
         </h1>
