@@ -29,10 +29,30 @@ export default function HowWeWork() {
       <div className="gutter">
         {/* Header */}
         <div className="flex flex-col gap-6 pb-10 md:pb-20 border-b border-white/10">
-          <p className="label text-[var(--color-silver)]">[ 05 // Execution Methodology ]</p>
+          <p className="label text-[var(--color-signal)]">{'//'} Execution Methodology </p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 id="process-title" className="display-lg uppercase">
-              <span className="text-dual-gradient">Four Phases<span className="text-[var(--color-signal)]">.</span> Predictable Outcomes</span><span className="text-[var(--color-signal)]">.</span>
+              <span className="text-dual-gradient">
+                <span className="whitespace-nowrap">
+                  Four Phases
+                  <span
+                    className="text-[var(--color-signal)]"
+                    style={{ WebkitTextFillColor: 'var(--color-signal)' }}
+                  >
+                    .
+                  </span>
+                </span>{' '}
+                Predictable{' '}
+                <span className="whitespace-nowrap">
+                  Outcomes
+                  <span
+                    className="text-[var(--color-signal)]"
+                    style={{ WebkitTextFillColor: 'var(--color-signal)' }}
+                  >
+                    .
+                  </span>
+                </span>
+              </span>
             </h2>
             <p className="max-w-md text-sm md:text-base text-[var(--color-silver)]">
               From the initial system blueprint to daily operations on the factory or office floor. Full accountability and direct technical access.

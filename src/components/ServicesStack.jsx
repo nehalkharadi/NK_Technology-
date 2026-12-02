@@ -10,8 +10,8 @@ export default function ServicesStack() {
 
   const capabilities = [
     {
-      num: '01',
-      tickerTitle: 'WEB APPS',
+      num: '1',
+      tickerTitle: 'WEB APP',
       title: 'High-Performance Web Architecture',
       desc: 'High-speed Next.js platforms, corporate flagships, and headless web experiences engineered for sub-second load times and flawless mobile responsiveness.',
       features: ['Next.js 16 & Turbopack', 'Headless CMS Architecture', 'Conversion-Optimized UI', 'Sub-second Hydration'],
@@ -19,8 +19,8 @@ export default function ServicesStack() {
       href: '/services/web-development',
     },
     {
-      num: '02',
-      tickerTitle: 'CUSTOM ERPS',
+      num: '2',
+      tickerTitle: 'CUSTOM ERP',
       title: 'Batch Production & Operations ERP',
       desc: 'Complete industrial ERP platforms linking multi-warehouse inventory, batch manufacturing cycles, automated GST invoicing, and real-time dispatch manifests.',
       features: ['Multi-Warehouse Tracking', 'Automated GST Invoicing', 'Batch Recipe Formulations', 'Barcode Dispatch Scanners'],
@@ -28,8 +28,8 @@ export default function ServicesStack() {
       href: '/services/erp-development',
     },
     {
-      num: '03',
-      tickerTitle: 'SMART CRMS',
+      num: '3',
+      tickerTitle: 'SMART CRM',
       title: 'Sales Pipelines & Operations CRM',
       desc: 'Custom customer relationship platforms with visual deal stages, automated WhatsApp follow-ups, lead routing, and granular team commissions.',
       features: ['Kanban Visual Funnels', 'WhatsApp Business APIs', 'Instant Quotation Engines', 'Field Agent Geo-Tracking'],
@@ -37,8 +37,8 @@ export default function ServicesStack() {
       href: '/services/crm-development',
     },
     {
-      num: '04',
-      tickerTitle: 'SAAS ENGINES',
+      num: '4',
+      tickerTitle: 'SAAS ENGINE',
       title: 'Scalable Cloud SaaS Products',
       desc: 'Multi-tenant cloud applications built with robust role-based access control, automated recurring subscription billing, and enterprise security vaults.',
       features: ['Multi-Tenant Database Design', 'Stripe & Razorpay Billing', 'Granular Role-Based Access', 'Automated Onboarding Flows'],
@@ -46,7 +46,7 @@ export default function ServicesStack() {
       href: '/services',
     },
     {
-      num: '05',
+      num: '5',
       tickerTitle: 'AUTOMATION',
       title: 'API Integrations & Workflows',
       desc: 'Resilient backend engines that bridge fragmented software, eliminate error-prone manual spreadsheets, and automate high-volume data operations.',
@@ -118,26 +118,20 @@ export default function ServicesStack() {
       style={{ height: '520vh' }}
     >
       {/* Pinned Viewport Container - Strictly bound to 100dvh/max-h-screen */}
-      <div className="sticky top-0 h-[100dvh] max-h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-16 pb-2 sm:pt-20 sm:pb-6 md:pt-24 md:pb-8 z-20">
-        
+      <div className="sticky top-0 h-[100dvh] max-h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-[96px] pb-2 sm:pt-[104px] sm:pb-5 md:pt-[120px] md:pb-6 z-20">
+
         {/* Top Header Bar with Live Indicator Ticks & Arrow Controls */}
         <div className="gutter flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-4 z-20 shrink-0">
           <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <span className="label text-[var(--color-silver)] text-[0.6875rem] sm:text-xs whitespace-nowrap">
-              [ 03 // <span className="hidden xs:inline">Core </span>Capabilities ]
+              <span>{'//'} Core </span>Capabilities
             </span>
-            <span className="hidden md:inline text-xs font-mono text-[var(--color-mute)] truncate">
-              {'//'} Scroll to explore all 5 architecture modules
-            </span>
+
           </div>
 
           {/* Stepper + 5 Step Indicator Ticks + Prev/Next Buttons */}
           <div className="flex items-center gap-2.5 sm:gap-4 shrink-0" aria-label="Capabilities progress indicator">
-            <div className="font-mono text-xs text-[var(--color-mute)] tracking-wider">
-              <span className="text-[var(--color-signal)] font-bold">0{safeIndex + 1}</span>
-              <span className="mx-1">/</span>
-              <span>0{capabilities.length}</span>
-            </div>
+
 
             {/* 5 Ticks */}
             <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2">
@@ -150,13 +144,12 @@ export default function ServicesStack() {
                   aria-label={`Jump to capability ${idx + 1}`}
                 >
                   <div
-                    className={`absolute inset-0 transition-all duration-300 ${
-                      safeIndex === idx
-                        ? 'bg-[var(--color-signal)] scale-y-100 shadow-[0_0_12px_var(--color-signal)]'
-                        : safeIndex > idx
+                    className={`absolute inset-0 transition-all duration-300 ${safeIndex === idx
+                      ? 'bg-[var(--color-signal)] scale-y-100 shadow-[0_0_12px_var(--color-signal)]'
+                      : safeIndex > idx
                         ? 'bg-white/40 scale-y-100'
                         : 'scale-y-0 bg-transparent'
-                    }`}
+                      }`}
                     style={{ transformOrigin: 'top' }}
                   />
                 </button>
@@ -189,9 +182,6 @@ export default function ServicesStack() {
 
         {/* Middle Stage: Giant Words Sliding Horizontally To The Side On Scroll */}
         <div className="relative w-full overflow-hidden select-none py-2 sm:py-6 md:py-10 my-2 sm:my-auto shrink-0">
-          {/* Subtle Background Ghost Line Indicator */}
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/5 pointer-events-none" />
-
           {/* Horizontal Sliding Words Reel */}
           <motion.div
             style={{ x: reelX }}
@@ -207,34 +197,32 @@ export default function ServicesStack() {
                 >
                   {/* Category Index Number */}
                   <span
-                    className={`font-mono text-lg sm:text-2xl md:text-3xl font-bold transition-colors duration-500 ${
-                      isActive
-                        ? 'text-[var(--color-signal)]'
-                        : 'text-white/20'
-                    }`}
+                    className={`font-mono text-lg sm:text-2xl md:text-3xl font-bold transition-colors duration-500 ${isActive
+                      ? 'text-[var(--color-signal)]'
+                      : 'text-white/20'
+                      }`}
                   >
                     {cap.num}
                   </span>
 
                   {/* Giant Title */}
                   <h3
-                    className={`text-[13vw] sm:text-[13vw] md:text-[11vw] font-black leading-none uppercase tracking-[-0.05em] whitespace-nowrap transition-all duration-500 ${
-                      isActive
-                        ? 'text-dual-gradient scale-100 drop-shadow-[0_10px_30px_rgba(41,217,255,0.15)]'
-                        : 'text-outline opacity-35 scale-95 hover:opacity-60'
-                    }`}
+                    className={`text-[13vw] sm:text-[13vw] md:text-[11vw] font-black leading-none uppercase tracking-[-0.05em] whitespace-nowrap transition-all duration-500 ${isActive
+                      ? 'text-dual-gradient scale-100 drop-shadow-[0_10px_30px_rgba(41,217,255,0.15)]'
+                      : 'text-outline opacity-35 scale-95 hover:opacity-60'
+                      }`}
                     style={
                       !isActive
                         ? {
-                            '--knock': 'var(--color-ink)',
-                            '--stroke-c': 'rgba(245, 245, 242, 0.5)',
-                            '--stroke-w': '1.5px',
-                          }
+                          '--knock': 'var(--color-ink)',
+                          '--stroke-c': 'rgba(245, 245, 242, 0.5)',
+                          '--stroke-w': '1.5px',
+                        }
                         : {}
                     }
                   >
                     {cap.tickerTitle}
-                    <span className="text-[var(--color-signal)]">.</span>
+                    <span className="text-[var(--color-signal)]"> </span>
                   </h3>
 
                   {/* Separator Asterisk */}
@@ -253,7 +241,7 @@ export default function ServicesStack() {
         {/* Bottom Interactive Spec Deck (Synchronized with active index) */}
         <div className="gutter z-20 pb-1 sm:pb-2 flex-1 flex flex-col justify-end sm:flex-initial">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 md:gap-6 items-end bg-[#080808]/95 backdrop-blur-md border border-white/10 p-3.5 sm:p-6 md:p-8 relative">
-            
+
             {/* Top Accent Line */}
             <div
               className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[var(--color-signal)] to-transparent transition-all duration-500"
@@ -266,7 +254,7 @@ export default function ServicesStack() {
             <div className="lg:col-span-5 flex flex-col gap-1.5 sm:gap-2">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="font-mono text-[0.65rem] sm:text-xs font-bold text-[var(--color-signal)] tracking-widest">
-                  [ STEP {currentCap.num} OF 05 ]
+                  STEP {currentCap.num} Of 05
                 </span>
                 <span className="size-1.5 rounded-full bg-[var(--color-signal)] animate-ping" />
               </div>

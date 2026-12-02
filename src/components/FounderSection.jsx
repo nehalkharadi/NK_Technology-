@@ -10,7 +10,7 @@ export default function FounderSection() {
     >
       <div className="gutter grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
         <div className="lg:col-span-5 flex flex-col gap-6">
-          <p className="label text-[var(--color-silver)]">[ About The Studio ]</p>
+          <p className="label text-[var(--color-silver)]"> 02 // About The Studio </p>
           <h2 id="about-studio-title" className="display-md uppercase">
             <span className="text-dual-gradient">Technology designed to solve real problems</span><span className="text-[var(--color-signal)]">.</span>
           </h2>

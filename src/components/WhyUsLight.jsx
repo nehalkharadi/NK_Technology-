@@ -9,29 +9,29 @@ export default function WhyUsLight() {
 
   const points = [
     {
-      num: '01',
-      total: '04',
+      num: '1',
+      total: '4',
       badge: 'Bespoke Architecture',
       title: 'Engineered for your DNA.',
       desc: 'Off-the-shelf software forces your company to twist its operations to fit rigid boxes. We build custom software that molds seamlessly to your exact business rules.',
     },
     {
-      num: '02',
-      total: '04',
+      num: '2',
+      total: '4',
       badge: 'Code Integrity',
       title: 'Zero bloat, zero templates.',
       desc: 'No heavy third-party plugins, low-code shortcuts, or bloated frameworks. Every line of TypeScript, SQL query, and animation is purposefully handcrafted.',
     },
     {
-      num: '03',
-      total: '04',
+      num: '3',
+      total: '4',
       badge: 'Direct Access',
       title: 'Direct engineer collaboration.',
       desc: 'Work directly with the software architects designing and building your platform — without bureaucratic middlemen or communication delays.',
     },
     {
-      num: '04',
-      total: '04',
+      num: '4',
+      total: '4',
       badge: 'Performance First',
       title: 'Industrial design meets speed.',
       desc: 'Aesthetics and raw processing performance belong together. We pair high-end interactive aesthetics with sub-second queries and airtight data security.',
@@ -119,31 +119,30 @@ export default function WhyUsLight() {
       style={{ height: '360vh' }}
     >
       {/* Sticky Fullscreen Pinned Viewport Container */}
-      <div className="sticky top-0 h-[100dvh] max-h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-paper)] pt-16 pb-5 sm:pt-20 sm:pb-7 md:pt-24 md:pb-9 z-20">
-        
-        {/* Top Slim Cyan Progress Track */}
-        <div className="w-full h-[2px] bg-[#050505]/10 absolute top-0 left-0 right-0 z-30">
-          <motion.div
-            style={{ width: progressWidth }}
-            className="h-full bg-[#00beea] shadow-[0_0_10px_#00beea]"
-          />
-        </div>
+      <div className="sticky top-0 h-[100dvh] max-h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-paper)] pt-[96px] pb-4 sm:pt-[104px] sm:pb-6 md:pt-[120px] md:pb-8 z-20">
 
         {/* Section Header Bar */}
-        <header className="gutter flex items-center justify-between pb-3 sm:pb-5 border-b border-[#050505]/15 z-20">
+        <header className="gutter relative flex items-center justify-between pb-3 sm:pb-5 border-b border-[#050505]/15 z-20 shrink-0">
+          {/* Slim Cyan Progress Track aligned along header bottom border */}
+          <div className="w-full h-[2px] bg-[#050505]/10 absolute bottom-0 left-0 right-0 z-30">
+            <motion.div
+              style={{ width: progressWidth }}
+              className="h-full bg-[#00beea] shadow-[0_0_10px_#00beea]"
+            />
+          </div>
           <div>
             <p className="label mb-1 text-[#777b82]">
-              [ 06 {'//'} The Studio Standard ]
+              6 // The Studio Standard
             </p>
             <h2 id="why-title" className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-[#050505]">
-              Focused talent<span className="text-[#00beea]">.</span> Relentless execution<span className="text-[#00beea]">.</span>
+              Focused talent / Relentless execution.
             </h2>
           </div>
 
           {/* Stepper + Up/Down Arrows */}
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="font-mono text-xs sm:text-sm text-[#777b82] tracking-wider">
-              <span className="text-[#00beea] font-bold">0{activeIdx + 1}</span>
+              <span className="text-[#050505] font-bold">0{activeIdx + 1}</span>
               <span className="mx-1">/</span>
               <span>0{points.length}</span>
             </div>
@@ -186,9 +185,9 @@ export default function WhyUsLight() {
               className="absolute inset-x-[var(--gutter)] flex items-center"
             >
               <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center py-4 sm:py-8">
-                {/* Left Column: Number & Pillar Badge */}
-                <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-start justify-between gap-3">
-                  <div className="font-mono text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#050505]/15 leading-none select-none">
+                {/* Left Column: Dark Number & Pillar Badge Perfectly Centered */}
+                <div className="lg:col-span-3 flex lg:flex-col items-center justify-between lg:justify-center gap-3 lg:text-center">
+                  <div className="font-mono text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#050505] leading-none select-none">
                     {pt.num}
                   </div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00beea]/10 border border-[#00beea]/30 text-[#00beea] text-xs font-mono font-semibold uppercase tracking-wider">
@@ -224,11 +223,10 @@ export default function WhyUsLight() {
                 key={p.num}
                 type="button"
                 onClick={() => jumpToPoint(i)}
-                className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all text-xs font-mono uppercase tracking-wider ${
-                  activeIdx === i
-                    ? 'bg-[#00beea]/15 border-[#00beea] text-[#050505] font-bold shadow-[0_0_12px_rgba(0,190,234,0.25)]'
-                    : 'bg-[#050505]/5 border-[#050505]/10 text-[#777b82] hover:text-[#050505] hover:border-[#050505]/20'
-                }`}
+                className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all text-xs font-mono uppercase tracking-wider ${activeIdx === i
+                  ? 'bg-[#00beea]/15 border-[#00beea] text-[#050505] font-bold shadow-[0_0_12px_rgba(0,190,234,0.25)]'
+                  : 'bg-[#050505]/5 border-[#050505]/10 text-[#777b82] hover:text-[#050505] hover:border-[#050505]/20'
+                  }`}
               >
                 <span>{p.num}</span>
                 <span className="hidden md:inline text-[0.6875rem]">{p.badge}</span>

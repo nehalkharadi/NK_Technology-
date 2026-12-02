@@ -96,7 +96,7 @@ export default function IntroStatement() {
       {/* ======================================================== */}
       <div ref={part1Ref} className="gutter">
         <p className="label mb-8 text-[var(--color-silver)] md:mb-14">
-          [ 02 {'//'} Engineering Philosophy ]
+          Engineering Philosophy
         </p>
 
         <h2
@@ -132,11 +132,10 @@ export default function IntroStatement() {
           <motion.div
             key={item.word}
             style={{ x: item.x }}
-            className={`text-[19vw] leading-[0.86] font-extrabold tracking-[-0.05em] whitespace-nowrap uppercase will-change-transform md:text-[14vw] ${
-              item.solid
-                ? 'text-dual-gradient'
-                : 'text-outline [--stroke-c:rgba(245,245,242,0.75)] [--stroke-w:1.25px] md:[--stroke-w:2px]'
-            }`}
+            className={`text-[19vw] leading-[0.86] font-extrabold tracking-[-0.05em] whitespace-nowrap uppercase will-change-transform md:text-[14vw] ${item.solid
+              ? 'text-dual-gradient'
+              : 'text-outline [--stroke-c:rgba(245,245,242,0.75)] [--stroke-w:1.25px] md:[--stroke-w:2px]'
+              }`}
           >
             <span>{item.word}</span>
             <span className={item.solid ? 'text-[var(--color-signal)]' : undefined}>
@@ -150,7 +149,7 @@ export default function IntroStatement() {
       {/* 3. BOTTOM STATEMENT: We engineer what your business...   */}
       {/* ======================================================== */}
       <div ref={part3Ref} className="gutter grid gap-10 md:grid-cols-12 md:gap-12">
-        <p className="display-xl relative z-20 uppercase select-none text-[var(--color-paper)] md:col-span-12 md:pl-[8vw]">
+        <p className="display-xl relative z-20 uppercase select-none text-[var(--color-paper)] md:col-span-12 md:pl-[4vw]">
           <WordReveal
             text="We engineer what"
             progress={part3Scroll}
@@ -158,11 +157,11 @@ export default function IntroStatement() {
           />
           <WordReveal
             text="your business"
-            className="md:pl-[12vw]"
+            className="md:pl-[10vw]"
             progress={part3Scroll}
             range={[0.2, 0.65]}
           />
-          <span className="block md:pl-[4vw]">
+          <span className="block md:pl-[2vw]">
             <span className="relative inline-block">
               <span className="text-[var(--color-signal)]">truly</span>
               <motion.span
@@ -170,13 +169,15 @@ export default function IntroStatement() {
                 className="absolute -bottom-[0.06em] left-0 h-[0.06em] w-full origin-left bg-[var(--color-signal)]"
               />
             </span>{' '}
-            <WordReveal
-              text="requires"
-              inline={true}
-              progress={part3Scroll}
-              range={[0.45, 0.85]}
-            />
-            <span className="text-[var(--color-signal)]">.</span>
+            <span className="whitespace-nowrap inline-flex items-baseline">
+              <WordReveal
+                text="requires"
+                inline={true}
+                progress={part3Scroll}
+                range={[0.45, 0.85]}
+              />
+              <span className="text-[var(--color-signal)]">.</span>
+            </span>
           </span>
         </p>
 

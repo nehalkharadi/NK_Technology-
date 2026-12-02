@@ -24,7 +24,6 @@ export default function Navbar() {
     { text: 'Services', href: '/services' },
     { text: 'Process', href: '/process' },
     { text: 'About', href: '/about' },
-    { text: 'Insights', href: '/insights' },
     { text: 'Contact', href: '/contact' },
   ];
 
@@ -80,14 +79,12 @@ export default function Navbar() {
             className="relative flex size-11 items-center justify-center lg:hidden rounded-sm border border-white/10 bg-white/5 hover:border-[var(--color-signal)]/50 transition-colors"
           >
             <span
-              className={`absolute h-0.5 w-6 bg-[var(--color-paper)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                mobileOpen ? 'rotate-45 translate-y-0' : '-translate-y-1.5'
-              }`}
+              className={`absolute h-0.5 w-6 bg-[var(--color-paper)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${mobileOpen ? 'rotate-45 translate-y-0' : '-translate-y-1.5'
+                }`}
             />
             <span
-              className={`absolute h-0.5 bg-[var(--color-paper)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                mobileOpen ? '-rotate-45 translate-y-0 w-6' : 'translate-y-1.5 w-4 translate-x-1'
-              }`}
+              className={`absolute h-0.5 bg-[var(--color-paper)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${mobileOpen ? '-rotate-45 translate-y-0 w-6' : 'translate-y-1.5 w-4 translate-x-1'
+                }`}
             />
           </button>
         </div>
@@ -102,9 +99,8 @@ export default function Navbar() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`text-base sm:text-lg font-bold uppercase tracking-wider block py-2.5 border-b border-white/5 transition-colors ${
-                    pathname === item.href ? 'text-[var(--color-signal)]' : 'text-[var(--color-paper)] hover:text-[var(--color-signal)]'
-                  }`}
+                  className={`text-base sm:text-lg font-bold uppercase tracking-wider block py-2.5 border-b border-white/5 transition-colors ${pathname === item.href ? 'text-[var(--color-signal)]' : 'text-[var(--color-paper)] hover:text-[var(--color-signal)]'
+                    }`}
                 >
                   {item.text}
                 </Link>

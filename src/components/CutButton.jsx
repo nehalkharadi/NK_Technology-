@@ -53,7 +53,7 @@ export default function CutButton({
     </>
   );
 
-  const classes = `group relative inline-flex h-12 items-center gap-4 pr-5 pl-6 text-[0.8125rem] font-bold tracking-[0.08em] uppercase transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 select-none ${
+  const classes = `group relative inline-flex h-12 shrink-0 whitespace-nowrap items-center gap-4 pr-5 pl-6 text-[0.8125rem] font-bold tracking-[0.08em] uppercase transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 select-none ${
     isOutline
       ? 'bg-white/20 text-[var(--color-paper)] border border-white/10'
       : 'bg-[var(--color-paper)] text-[var(--color-ink)] shadow-[0_12px_32px_rgba(0,0,0,0.4)]'

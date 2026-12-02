@@ -9,7 +9,7 @@ export default function CtaSection() {
       className="relative overflow-clip bg-[var(--color-ink)] py-16 sm:py-24 md:py-48 border-b border-white/10"
     >
       <div className="gutter flex flex-col items-center text-center gap-8">
-        <p className="label text-[var(--color-signal)]">[ Next Step ]</p>
+        <p className="label text-[var(--color-signal)]"> Next Step </p>
 
         <h2 id="cta-title" className="display-xl uppercase max-w-5xl">
           <span className="block text-dual-gradient">

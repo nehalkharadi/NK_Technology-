@@ -23,7 +23,7 @@ export default function KineticBanner() {
     >
       <div className="gutter flex flex-col gap-8 text-center select-none overflow-hidden">
         <p className="label text-[var(--color-signal)]">
-          [ 04 // Velocity & Execution ]
+          {'//'} Velocity &amp; Execution
         </p>
 
         <div className="display-xl uppercase leading-[0.84] flex flex-col gap-2">
