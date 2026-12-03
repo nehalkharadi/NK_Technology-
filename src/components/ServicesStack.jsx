@@ -1,17 +1,179 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
+import { useRef } from 'react';
 import Link from 'next/link';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import CutButton from './CutButton';
+
+function CapabilityStackCard({ cap, idx, total, progress }) {
+  const isLast = idx === total - 1;
+  const startStep = idx / total;
+  const targetScale = 1 - (total - 1 - idx) * 0.032;
+
+  // Gently scale down underlying cards as newer cards stack over them
+  const scale = useTransform(progress, [startStep, 1], [1, targetScale]);
+  // Subtle depth recede overlay while keeping stacked card rims clearly visible
+  const dimOpacity = useTransform(
+    progress,
+    [startStep, Math.min(1, startStep + 0.28)],
+    [0, isLast ? 0 : 0.34]
+  );
+
+  const stepLabel = cap.num.padStart(2, '0');
+
+  return (
+    <div
+      className="sticky [--stack-base:92px] [--stack-step:12px] sm:[--stack-base:104px] sm:[--stack-step:16px] md:[--stack-base:114px] md:[--stack-step:20px]"
+      style={{
+        top: `calc(var(--stack-base) + ${idx} * var(--stack-step))`,
+        zIndex: (idx + 1) * 10,
+      }}
+    >
+      <motion.article
+        style={{
+          scale,
+          transformOrigin: 'top center',
+        }}
+        className="w-full rounded-2xl sm:rounded-3xl border border-white/20 bg-[#080808] p-4 sm:p-6 md:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_-24px_60px_rgba(0,0,0,0.92)] relative overflow-hidden group will-change-transform transition-colors duration-500 hover:border-[var(--color-signal)]/55"
+      >
+        {/* Top Progressive Cyan Accent Line */}
+        <div
+          className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[var(--color-signal)] via-[var(--color-signal)]/60 to-transparent z-20"
+          style={{ width: `${((idx + 1) / total) * 100}%` }}
+        />
+
+        {/* Subtle Ambient Radial Highlight */}
+        <div className="absolute -top-16 right-0 size-80 sm:size-[28rem] bg-[radial-gradient(circle_at_70%_25%,rgba(41,217,255,0.1),transparent_70%)] pointer-events-none" />
+
+        {/* Depth Recede Overlay when buried beneath next card */}
+        {!isLast && (
+          <motion.div
+            style={{ opacity: dimOpacity }}
+            className="absolute inset-0 bg-[#000000] pointer-events-none z-30"
+            aria-hidden="true"
+          />
+        )}
+
+        <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
+          {/* Card Top Bar */}
+          <div className="flex items-center justify-start border-b border-white/10 pb-2.5 sm:pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="size-1.5 rounded-full bg-[var(--color-signal)] animate-pulse" />
+              <span className="font-mono text-[0.6875rem] sm:text-xs font-bold text-[var(--color-silver)] tracking-wider uppercase">
+                {stepLabel} {'//'} CORE MODULE
+              </span>
+            </div>
+          </div>
+
+          {/* Balanced 2-Column Content Grid (Zero Empty Void) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 md:gap-9 items-stretch">
+            {/* Left Stage (7 cols): Giant Wordmark, Title, Description & CTA */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-4 sm:gap-5">
+              <div>
+                <div className="flex items-baseline gap-2.5 sm:gap-4 mb-2 sm:mb-3">
+                  <span className="font-mono text-base sm:text-2xl font-bold text-[var(--color-signal)]">
+                    {stepLabel}
+                  </span>
+                  <h3 className="text-[9vw] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-black leading-[0.94] uppercase tracking-[-0.04em] text-dual-gradient whitespace-nowrap">
+                    {cap.tickerTitle}
+                    <span
+                      className="text-[var(--color-signal)]"
+                      style={{ WebkitTextFillColor: 'var(--color-signal)' }}
+                    >
+                      .
+                    </span>
+                  </h3>
+                </div>
+
+                <h4 className="text-lg sm:text-2xl md:text-[1.7rem] font-extrabold uppercase tracking-tight text-[var(--color-paper)] group-hover:text-[var(--color-signal)] transition-colors duration-300 leading-tight">
+                  {cap.title}
+                </h4>
+
+                <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm md:text-[0.9375rem] text-[var(--color-silver)] leading-relaxed max-w-2xl">
+                  {cap.desc}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-signal)]/10 border border-[var(--color-signal)]/30">
+                  <span className="size-1.5 rounded-full bg-[var(--color-signal)] animate-pulse" />
+                  <span className="font-mono text-[0.6875rem] sm:text-xs font-semibold text-[var(--color-paper)]">
+                    {cap.metric}
+                  </span>
+                </div>
+
+                <Link
+                  href={cap.href}
+                  data-cursor="Explore"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-paper)] hover:text-[var(--color-signal)] transition-colors border-b border-[var(--color-signal)] pb-1 whitespace-nowrap"
+                >
+                  Deep-Dive Capability →
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Stage (5 cols): Structured Architectural Deliverables Panel */}
+            <div className="lg:col-span-5 rounded-xl sm:rounded-2xl border border-white/10 bg-[#0d0d0d]/90 p-4 sm:p-5 md:p-6 flex flex-col justify-between gap-4 relative overflow-hidden">
+              {/* Subtle Architectural Grid inside Blueprint Box */}
+              <div
+                className="absolute inset-0 opacity-25 pointer-events-none"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
+              />
+
+              {/* Giant Ghost Module Index in Corner */}
+              <span
+                className="absolute -top-3 right-3 font-mono text-6xl sm:text-7xl font-black text-white/[0.04] select-none pointer-events-none leading-none"
+                aria-hidden="true"
+              >
+                {stepLabel}
+              </span>
+
+              <div className="relative z-10 flex items-center justify-between">
+                <p className="label text-[var(--color-signal)]">
+                  Key Engineering Highlights
+                </p>
+
+              </div>
+
+              <ul className="relative z-10 flex flex-col divide-y divide-white/10">
+                {cap.features.map((feat, i) => (
+                  <li
+                    key={i}
+                    className="flex items-center justify-between gap-3 py-2 sm:py-2.5 first:pt-0 last:pb-0"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="font-mono text-[0.6875rem] text-[var(--color-signal)] font-bold shrink-0">
+                        0{i + 1}
+                      </span>
+                      <span className="text-xs sm:text-[0.8125rem] font-semibold uppercase tracking-wider text-[var(--color-paper)] truncate">
+                        {feat}
+                      </span>
+                    </div>
+                    <span className="text-[var(--color-signal)]/70 text-xs shrink-0">
+                      ✦
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
 
 export default function ServicesStack() {
-  const containerRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const stackRef = useRef(null);
 
   const capabilities = [
     {
       num: '1',
-      tickerTitle: 'WEB APP',
+      tickerTitle: 'WEB APPS',
       title: 'High-Performance Web Architecture',
       desc: 'High-speed Next.js platforms, corporate flagships, and headless web experiences engineered for sub-second load times and flawless mobile responsiveness.',
       features: ['Next.js 16 & Turbopack', 'Headless CMS Architecture', 'Conversion-Optimized UI', 'Sub-second Hydration'],
@@ -56,258 +218,61 @@ export default function ServicesStack() {
     },
   ];
 
-  // Track scroll through the 520vh container
+  // Track vertical scroll progress across the 5-card stacking container
   const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
+    target: stackRef,
+    offset: ['start 20%', 'end end'],
   });
 
-  // Smooth out the progress for silky 60fps animations
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 24,
+    stiffness: 110,
+    damping: 26,
     restDelta: 0.001,
   });
 
-  // Horizontal motion of the giant words reel as you scroll
-  // Smoothly guides each of the 5 giant titles through the center
-  const reelX = useTransform(
-    smoothProgress,
-    [0, 0.22, 0.48, 0.74, 1],
-    ['2%', '-18%', '-38%', '-58%', '-78%']
-  );
-
-  // Sync active index based on smoothed scroll position with strict clamping
-  useMotionValueEvent(smoothProgress, 'change', (latest) => {
-    if (typeof latest !== 'number' || isNaN(latest)) return;
-    const rawStep = Math.floor(latest * capabilities.length);
-    const clampedStep = Math.max(0, Math.min(capabilities.length - 1, rawStep));
-    setActiveIndex(clampedStep);
-  });
-
-  const jumpToCapability = (idx) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const top = scrollTop + rect.top;
-    const scrollableDist = rect.height - window.innerHeight;
-    const targetFraction = idx / (capabilities.length - 1);
-    window.scrollTo({
-      top: top + targetFraction * scrollableDist,
-      behavior: 'smooth',
-    });
-  };
-
-  const handlePrev = () => {
-    if (activeIndex > 0) jumpToCapability(activeIndex - 1);
-  };
-
-  const handleNext = () => {
-    if (activeIndex < capabilities.length - 1) jumpToCapability(activeIndex + 1);
-  };
-
-  const safeIndex = Math.max(0, Math.min(capabilities.length - 1, activeIndex || 0));
-  const currentCap = capabilities[safeIndex] || capabilities[0];
-
   return (
     <section
-      ref={containerRef}
       id="capabilities"
       aria-labelledby="services-title"
-      className="relative bg-[var(--color-ink)] text-[var(--color-paper)]"
-      style={{ height: '520vh' }}
+      className="relative bg-[var(--color-ink)] text-[var(--color-paper)] border-b border-white/10 py-16 sm:py-24 md:py-28"
     >
-      {/* Pinned Viewport Container - Strictly bound to 100dvh/max-h-screen */}
-      <div className="sticky top-0 h-[100dvh] max-h-screen w-full flex flex-col justify-between overflow-hidden bg-[var(--color-ink)] pt-[96px] pb-2 sm:pt-[104px] sm:pb-5 md:pt-[120px] md:pb-6 z-20">
-
-        {/* Top Header Bar with Live Indicator Ticks & Arrow Controls */}
-        <div className="gutter flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-4 z-20 shrink-0">
-          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
-            <span className="label text-[var(--color-silver)] text-[0.6875rem] sm:text-xs whitespace-nowrap">
-              <span>{'//'} Core </span>Capabilities
-            </span>
-
-          </div>
-
-          {/* Stepper + 5 Step Indicator Ticks + Prev/Next Buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0" aria-label="Capabilities progress indicator">
-
-
-            {/* 5 Ticks */}
-            <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2">
-              {capabilities.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => jumpToCapability(idx)}
-                  className="group relative h-5 w-1 sm:h-7 sm:w-1.5 md:h-8 md:w-2 bg-white/15 overflow-hidden transition-all duration-300 hover:bg-white/30"
-                  aria-label={`Jump to capability ${idx + 1}`}
-                >
-                  <div
-                    className={`absolute inset-0 transition-all duration-300 ${safeIndex === idx
-                      ? 'bg-[var(--color-signal)] scale-y-100 shadow-[0_0_12px_var(--color-signal)]'
-                      : safeIndex > idx
-                        ? 'bg-white/40 scale-y-100'
-                        : 'scale-y-0 bg-transparent'
-                      }`}
-                    style={{ transformOrigin: 'top' }}
-                  />
-                </button>
-              ))}
-            </div>
-
-            {/* Quick Prev / Next Controls */}
-            <div className="hidden sm:flex items-center gap-1">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={activeIndex === 0}
-                aria-label="Previous capability"
-                className="size-7 flex items-center justify-center border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-[var(--color-signal)] transition-colors disabled:opacity-30 disabled:pointer-events-none text-xs"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={activeIndex === capabilities.length - 1}
-                aria-label="Next capability"
-                className="size-7 flex items-center justify-center border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-[var(--color-signal)] transition-colors disabled:opacity-30 disabled:pointer-events-none text-xs"
-              >
-                →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Middle Stage: Giant Words Sliding Horizontally To The Side On Scroll */}
-        <div className="relative w-full overflow-hidden select-none py-2 sm:py-6 md:py-10 my-2 sm:my-auto shrink-0">
-          {/* Horizontal Sliding Words Reel */}
-          <motion.div
-            style={{ x: reelX }}
-            className="flex items-center gap-6 sm:gap-10 md:gap-16 w-max will-change-transform cursor-grab active:cursor-grabbing pl-3 sm:pl-6 md:pl-10"
+      {/* Top Section Header Bar */}
+      <div className="gutter flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 sm:pb-10 mb-6 sm:mb-8 border-b border-white/10">
+        <div className="min-w-0">
+          <p className="label text-[var(--color-silver)] mb-2">
+            {'//'} Core Capabilities
+          </p>
+          <h2
+            id="services-title"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold uppercase tracking-tight"
           >
-            {capabilities.map((cap, idx) => {
-              const isActive = safeIndex === idx;
-
-              return (
-                <div
-                  key={cap.num}
-                  className="flex items-baseline gap-3 sm:gap-6 md:gap-8 transition-opacity duration-500"
-                >
-                  {/* Category Index Number */}
-                  <span
-                    className={`font-mono text-lg sm:text-2xl md:text-3xl font-bold transition-colors duration-500 ${isActive
-                      ? 'text-[var(--color-signal)]'
-                      : 'text-white/20'
-                      }`}
-                  >
-                    {cap.num}
-                  </span>
-
-                  {/* Giant Title */}
-                  <h3
-                    className={`text-[13vw] sm:text-[13vw] md:text-[11vw] font-black leading-none uppercase tracking-[-0.05em] whitespace-nowrap transition-all duration-500 ${isActive
-                      ? 'text-dual-gradient scale-100 drop-shadow-[0_10px_30px_rgba(41,217,255,0.15)]'
-                      : 'text-outline opacity-35 scale-95 hover:opacity-60'
-                      }`}
-                    style={
-                      !isActive
-                        ? {
-                          '--knock': 'var(--color-ink)',
-                          '--stroke-c': 'rgba(245, 245, 242, 0.5)',
-                          '--stroke-w': '1.5px',
-                        }
-                        : {}
-                    }
-                  >
-                    {cap.tickerTitle}
-                    <span className="text-[var(--color-signal)]"> </span>
-                  </h3>
-
-                  {/* Separator Asterisk */}
-                  <span
-                    className="text-[6vw] sm:text-[7vw] md:text-[5vw] text-[var(--color-signal)]/40 px-3 sm:px-6 md:px-8 select-none"
-                    aria-hidden="true"
-                  >
-                    ✦
-                  </span>
-                </div>
-              );
-            })}
-          </motion.div>
+            <span className="text-dual-gradient">Systems built for</span>{' '}
+            <span className="whitespace-nowrap inline-flex items-baseline">
+              <span className="text-dual-gradient">scale</span>
+              <span className="text-[var(--color-signal)]">.</span>
+            </span>
+          </h2>
         </div>
 
-        {/* Bottom Interactive Spec Deck (Synchronized with active index) */}
-        <div className="gutter z-20 pb-1 sm:pb-2 flex-1 flex flex-col justify-end sm:flex-initial">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 md:gap-6 items-end bg-[#080808]/95 backdrop-blur-md border border-white/10 p-3.5 sm:p-6 md:p-8 relative">
+        <CutButton href="/services" variant="outline" dataCursor="Explore" className="self-start sm:self-auto">
+          Explore All Services
+        </CutButton>
+      </div>
 
-            {/* Top Accent Line */}
-            <div
-              className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[var(--color-signal)] to-transparent transition-all duration-500"
-              style={{
-                width: `${((safeIndex + 1) / capabilities.length) * 100}%`,
-              }}
-            />
-
-            {/* Left Column: Number, Title & Description */}
-            <div className="lg:col-span-5 flex flex-col gap-1.5 sm:gap-2">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <span className="font-mono text-[0.65rem] sm:text-xs font-bold text-[var(--color-signal)] tracking-widest">
-                  STEP {currentCap.num} Of 05
-                </span>
-                <span className="size-1.5 rounded-full bg-[var(--color-signal)] animate-ping" />
-              </div>
-
-              <h4 className="text-base sm:text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-[var(--color-paper)]">
-                {currentCap.title}
-              </h4>
-
-              <p className="text-[0.8125rem] sm:text-sm text-[var(--color-silver)] leading-relaxed pt-0.5 sm:pt-1">
-                {currentCap.desc}
-              </p>
-            </div>
-
-            {/* Center Column: Feature Tags & Impact */}
-            <div className="lg:col-span-4 flex flex-col gap-2 sm:gap-3">
-              <p className="label text-[var(--color-mute)] hidden sm:block">
-                Key Engineering Highlights
-              </p>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {currentCap.features.map((feat, i) => (
-                  <span
-                    key={i}
-                    className="text-[0.625rem] sm:text-[0.6875rem] font-semibold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 bg-white/5 border border-white/10 text-[var(--color-silver)] inline-block"
-                  >
-                    {feat}
-                  </span>
-                ))}
-              </div>
-              <div className="flex items-center gap-2 text-[0.7rem] sm:text-xs font-mono text-[var(--color-signal)]">
-                <span>⚡ Impact:</span>
-                <span className="text-[var(--color-paper)] font-semibold">
-                  {currentCap.metric}
-                </span>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive Link & Navigation */}
-            <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-1.5 lg:pt-0 border-t border-white/5 lg:border-t-0">
-              <Link
-                href={currentCap.href}
-                data-cursor="Explore"
-                className="inline-flex items-center gap-1.5 sm:gap-2 text-[0.7rem] sm:text-xs font-bold uppercase tracking-widest text-[var(--color-paper)] hover:text-[var(--color-signal)] transition-colors border-b border-[var(--color-signal)] pb-0.5"
-              >
-                Deep-Dive Capability →
-              </Link>
-
-              <div className="text-[0.65rem] sm:text-[0.6875rem] font-mono text-[var(--color-mute)]">
-                Scroll down [{safeIndex + 1}/5]
-              </div>
-            </div>
-          </div>
-        </div>
-
+      {/* Sticky Stacking Cards Container */}
+      <div
+        ref={stackRef}
+        className="gutter relative flex flex-col gap-[12vh] sm:gap-[16vh] md:gap-[20vh] pb-4 sm:pb-8"
+      >
+        {capabilities.map((cap, idx) => (
+          <CapabilityStackCard
+            key={cap.num}
+            cap={cap}
+            idx={idx}
+            total={capabilities.length}
+            progress={smoothProgress}
+          />
+        ))}
       </div>
     </section>
   );

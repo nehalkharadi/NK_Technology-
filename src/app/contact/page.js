@@ -3,11 +3,15 @@
 import { useState } from 'react';
 import CutButton from '@/components/CutButton';
 
+const WHATSAPP_NUMBER = '919687306256';
+const DISPLAY_PHONE = '+91 96873 06256';
+
 export default function ContactPage() {
   const [currency, setCurrency] = useState('INR'); // 'INR' | 'USD'
-  const [selectedServices, setSelectedServices] = useState(['ERP Development']);
+  const [selectedService, setSelectedService] = useState('ERP Development');
   const [budgetTier, setBudgetTier] = useState('mid');
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -39,29 +43,39 @@ export default function ContactPage() {
     ],
   };
 
-  const toggleService = (srv) => {
-    if (selectedServices.includes(srv)) {
-      if (selectedServices.length > 1) {
-        setSelectedServices(selectedServices.filter((s) => s !== srv));
-      }
-    } else {
-      setSelectedServices([...selectedServices, srv]);
-    }
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
+    const activeBudget =
+      budgetOptions[currency].find((opt) => opt.id === budgetTier)?.label || budgetTier;
+
+    const text = [
+      '*New Project Inquiry — NK Technologies*',
+      `*System Needed:* ${selectedService}`,
+      `*Budget (${currency}):* ${activeBudget}`,
+      `*Name:* ${formData.name}`,
+      `*Email:* ${formData.email}`,
+      `*Phone / WhatsApp:* ${formData.phone}`,
+      formData.company ? `*Company / Industry:* ${formData.company}` : null,
+      formData.message ? `*Project Overview:* ${formData.message}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    setWhatsappUrl(url);
     setSubmitted(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="pt-24 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
+    <div className="pt-28 pb-16 md:pt-44 md:pb-36 bg-[var(--color-ink)]">
       <div className="gutter flex flex-col gap-12 md:gap-24">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-4xl">
           <p className="label text-[var(--color-signal)]">[ Start A Project ]</p>
           <h1 className="display-lg uppercase">
-            <span className="text-dual-gradient">Let&apos;s build your system</span><span className="text-[var(--color-signal)]">.</span>
+            <span className="text-dual-gradient">Let&apos;s build your system</span>
+            <span className="text-[var(--color-signal)]">.</span>
           </h1>
           <p className="text-base md:text-xl text-[var(--color-silver)] leading-relaxed">
             Tell us about your operations, bottlenecks, and timeline. We respond with a practical architecture breakdown and scoping estimate within 24 hours.
@@ -69,21 +83,31 @@ export default function ContactPage() {
         </div>
 
         {/* Main 2-Column Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Interactive Scope Form */}
-          <div className="lg:col-span-8 bg-[var(--color-coal)] p-5 sm:p-8 md:p-14 border border-white/10">
+          <div className="lg:col-span-8 bg-[var(--color-coal)] p-5 sm:p-8 md:p-12 border border-white/10">
             {submitted ? (
-              <div className="py-16 flex flex-col items-center text-center gap-6 animate-in fade-in duration-500">
+              <div className="py-14 flex flex-col items-center text-center gap-6 animate-in fade-in duration-500">
                 <span className="size-16 rounded-full bg-[var(--color-signal)]/20 border border-[var(--color-signal)] flex items-center justify-center text-[var(--color-signal)] text-2xl font-bold">
                   ✓
                 </span>
-                <h2 className="text-3xl font-extrabold uppercase text-[var(--color-paper)]">
-                  Message Received
+                <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[var(--color-paper)]">
+                  Inquiry Ready For {DISPLAY_PHONE}
                 </h2>
                 <p className="text-sm md:text-base text-[var(--color-silver)] max-w-md">
-                  Thank you! Our technical lead will review your project scope and contact you via email or WhatsApp within 24 hours.
+                  Your project details for <span className="text-[var(--color-signal)] font-semibold">{selectedService}</span> have been prepared for WhatsApp (<span className="font-mono text-[var(--color-paper)]">{DISPLAY_PHONE}</span>). Our technical lead will respond within 24 hours.
                 </p>
-                <div className="pt-4">
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-12 items-center gap-3 px-6 bg-[var(--color-signal)] text-[#050505] text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all"
+                    >
+                      Open WhatsApp ({DISPLAY_PHONE}) →
+                    </a>
+                  )}
                   <CutButton onClick={() => setSubmitted(false)} variant="outline">
                     Submit Another Inquiry
                   </CutButton>
@@ -91,26 +115,38 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-10">
-                {/* 1. Services Selection */}
+                {/* 1. Services Selection (Single Select) */}
                 <div className="flex flex-col gap-4">
-                  <label className="label text-[var(--color-paper)]">
-                    01 // What kind of system do you need?
-                  </label>
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="label text-[var(--color-paper)]">
+                      01 {'//'} What kind of system do you need?
+                    </label>
+                    <span className="font-mono text-[0.6875rem] text-[var(--color-mute)] uppercase hidden sm:inline">
+                      Select one option
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {availableServices.map((srv) => {
-                      const isSelected = selectedServices.includes(srv);
+                      const isSelected = selectedService === srv;
                       return (
                         <button
                           key={srv}
                           type="button"
-                          onClick={() => toggleService(srv)}
-                          className={`text-xs font-bold uppercase tracking-wider px-4 py-3 border transition-all ${
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedService(srv)}
+                          className={`text-left text-xs font-bold uppercase tracking-wider px-4 py-3.5 border transition-all flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-signal)]/60 ${
                             isSelected
-                              ? 'bg-[var(--color-signal)] text-[#050505] border-[var(--color-signal)] shadow-[0_0_12px_rgba(41,217,255,0.4)]'
-                              : 'bg-white/5 text-[var(--color-silver)] border-white/10 hover:border-white/30'
+                              ? 'bg-[var(--color-signal)] text-[#050505] border-[var(--color-signal)] shadow-[0_0_16px_rgba(41,217,255,0.32)]'
+                              : 'bg-white/[0.03] text-[var(--color-silver)] border-white/10 hover:border-white/30 hover:text-white'
                           }`}
                         >
-                          {srv}
+                          <span>{srv}</span>
+                          <span
+                            className={`size-2 rounded-full shrink-0 transition-colors ${
+                              isSelected ? 'bg-[#050505]' : 'bg-white/15'
+                            }`}
+                          />
                         </button>
                       );
                     })}
@@ -119,16 +155,16 @@ export default function ContactPage() {
 
                 {/* 2. Currency Switcher & Budget Tier */}
                 <div className="flex flex-col gap-4 border-t border-white/10 pt-8">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <label className="label text-[var(--color-paper)]">
-                      02 // Approximate Project Budget
+                      02 {'//'} Approximate Project Budget
                     </label>
                     {/* Currency Switcher */}
                     <div className="inline-flex border border-white/10 p-0.5 bg-black/40">
                       <button
                         type="button"
                         onClick={() => setCurrency('INR')}
-                        className={`text-xs font-bold px-3 py-1 uppercase tracking-wider transition-colors ${
+                        className={`text-xs font-bold px-3 py-1 uppercase tracking-wider transition-colors focus:outline-none ${
                           currency === 'INR'
                             ? 'bg-[var(--color-signal)] text-[#050505]'
                             : 'text-[var(--color-mute)] hover:text-white'
@@ -139,7 +175,7 @@ export default function ContactPage() {
                       <button
                         type="button"
                         onClick={() => setCurrency('USD')}
-                        className={`text-xs font-bold px-3 py-1 uppercase tracking-wider transition-colors ${
+                        className={`text-xs font-bold px-3 py-1 uppercase tracking-wider transition-colors focus:outline-none ${
                           currency === 'USD'
                             ? 'bg-[var(--color-signal)] text-[#050505]'
                             : 'text-[var(--color-mute)] hover:text-white'
@@ -156,10 +192,10 @@ export default function ContactPage() {
                         key={opt.id}
                         type="button"
                         onClick={() => setBudgetTier(opt.id)}
-                        className={`p-4 border text-left flex flex-col gap-1 transition-all ${
+                        className={`p-4 border text-left flex flex-col gap-1 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-signal)]/60 ${
                           budgetTier === opt.id
                             ? 'border-[var(--color-signal)] bg-[var(--color-signal)]/10 text-white'
-                            : 'border-white/10 bg-white/5 text-[var(--color-silver)] hover:border-white/20'
+                            : 'border-white/10 bg-white/[0.03] text-[var(--color-silver)] hover:border-white/25'
                         }`}
                       >
                         <span className="text-xs font-bold text-[var(--color-paper)]">{opt.label}</span>
@@ -172,7 +208,7 @@ export default function ContactPage() {
                 {/* 3. Contact Inputs */}
                 <div className="flex flex-col gap-6 border-t border-white/10 pt-8">
                   <label className="label text-[var(--color-paper)]">
-                    03 // Your Contact Information
+                    03 {'//'} Your Contact Information
                   </label>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -208,7 +244,7 @@ export default function ContactPage() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="e.g. +91 98765 43210"
+                        placeholder="e.g. +91 96873 06256"
                         className="bg-black/40 border border-white/10 px-4 py-3 text-sm text-[var(--color-paper)] placeholder:text-[var(--color-mute)] focus:outline-none focus:border-[var(--color-signal)] transition-colors"
                       />
                     </div>
@@ -236,11 +272,20 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Submit Button */}
-                <div className="pt-4">
-                  <CutButton variant="primary" dataCursor="Send">
+                {/* Submit Button & Direct Number Routing Info */}
+                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+                  <CutButton type="submit" variant="primary" dataCursor="Send">
                     Send Project Inquiry
                   </CutButton>
+                  <p className="font-mono text-xs text-[var(--color-silver)]">
+                    Direct WhatsApp / Call:{' '}
+                    <a
+                      href={`tel:+${WHATSAPP_NUMBER}`}
+                      className="text-[var(--color-signal)] font-semibold hover:underline"
+                    >
+                      {DISPLAY_PHONE}
+                    </a>
+                  </p>
                 </div>
               </form>
             )}
@@ -258,7 +303,7 @@ export default function ContactPage() {
               </p>
               <div className="flex flex-col gap-3 pt-2">
                 <a
-                  href="https://wa.me/919687306256"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-white/5 border border-white/10 hover:border-[var(--color-signal)] text-xs font-bold uppercase tracking-wider flex items-center justify-between text-[var(--color-paper)] transition-colors"
@@ -267,10 +312,10 @@ export default function ContactPage() {
                   <span className="text-[var(--color-signal)]">→</span>
                 </a>
                 <a
-                  href="tel:+919687306256"
+                  href={`tel:+${WHATSAPP_NUMBER}`}
                   className="p-3 bg-white/5 border border-white/10 hover:border-[var(--color-signal)] text-xs font-bold uppercase tracking-wider flex items-center justify-between text-[var(--color-paper)] transition-colors"
                 >
-                  <span>+91 9687306256</span>
+                  <span>{DISPLAY_PHONE}</span>
                   <span className="text-[var(--color-signal)]">→</span>
                 </a>
                 <a
@@ -291,7 +336,7 @@ export default function ContactPage() {
               <p className="text-xs leading-relaxed text-[var(--color-silver)]">
                 Gujarat, India.
                 <br />
-                Serving clients across India, United States, UK, UAE & Australia.
+                Serving clients across India, United States, UK, UAE &amp; Australia.
               </p>
             </div>
           </div>

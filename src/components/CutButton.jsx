@@ -10,6 +10,7 @@ export default function CutButton({
   dataCursor = 'Go',
   className = '',
   onClick,
+  type = 'button',
 }) {
   const isOutline = variant === 'outline';
 
@@ -72,7 +73,7 @@ export default function CutButton({
   }
 
   return (
-    <button type="button" onClick={onClick} data-cursor={dataCursor} className={classes} style={style}>
+    <button type={type} onClick={onClick} data-cursor={dataCursor} className={classes} style={style}>
       {content}
     </button>
   );
