@@ -119,9 +119,8 @@ function StackingCard({ proj, idx, total, progress }) {
                 fill
                 priority={idx === 0}
                 sizes="(max-width: 1024px) 92vw, 55vw"
-                className="object-contain sm:object-cover sm:object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/45 via-transparent to-transparent opacity-60 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none" />
 
               {/* Deployed Asset Tag */}
               <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-[#050505]/85 backdrop-blur-md border border-white/15 text-[0.5625rem] sm:text-[0.625rem] font-mono font-semibold text-[var(--color-signal)] uppercase tracking-wider">
@@ -146,7 +145,7 @@ export default function SelectedWork() {
       description:
         'End-to-end solar project pipeline tracking from lead acquisition and site audit to subsidy document processing, installer scheduling, and automated WhatsApp payment milestones.',
       tags: ['Solar EPC', 'Custom CRM', 'WhatsApp API', 'Field Audits', 'Milestone Invoicing'],
-      image: '/assets/images/project-solar.jpg',
+      image: '/assets/images/solarix-crm-panel.jpg',
       badge: '[ 01 // SOLARIX CRM ]',
       metric: '3.4x faster pipeline velocity',
       href: '/work',
@@ -158,7 +157,7 @@ export default function SelectedWork() {
       description:
         'Unified chemical plant operations connecting recipe formulations, GST invoice generations, batch yield calculations, inventory expiry alerts, and barcode dispatch logistics.',
       tags: ['Chemical ERP', 'Batch Tracking', 'GST Billing', 'Warehouse Sync', 'Audit Vault'],
-      image: '/assets/images/project-chemical.jpg',
+      image: '/assets/images/aurachem-erp-panel.jpg',
       badge: '[ 02 // AURACHEM ERP ]',
       metric: '99.4% stock reconciliation accuracy',
       href: '/work',
@@ -170,7 +169,7 @@ export default function SelectedWork() {
       description:
         'Interactive property catalogue with 3D floorplan tours, automated brochure download gates, lead source attribution, and instant agent assignment algorithms.',
       tags: ['Real Estate', 'Next.js Web App', 'Lead Routing', 'Brochure Gating', 'Interactive Tours'],
-      image: '/assets/images/project-realestate.jpg',
+      image: '/assets/images/nexus-realestate-panel.jpg',
       badge: '[ 03 // NEXUS PORTAL ]',
       metric: '42% increase in qualified inquiries',
       href: '/work',

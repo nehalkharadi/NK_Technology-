@@ -18,7 +18,7 @@ export default function WorkPage() {
       timeframe: '12 Weeks Sprint',
       desc: 'Complete commercial & residential solar installation management. Connects lead capture from ads directly to GPS site audit technicians, automated DISCOM net-metering subsidy forms, and automated WhatsApp payment milestones.',
       tags: ['Solar EPC', 'Custom CRM', 'Field Audits', 'WhatsApp Cloud API', 'Milestone Invoicing'],
-      image: '/assets/images/project-solar.jpg',
+      image: '/assets/images/solarix-crm-panel.jpg',
       metrics: ['3.4x Faster Pipeline Velocity', '100% Elimination of Lost Leads', '48hr Subsidy Filing'],
     },
     {
@@ -29,7 +29,7 @@ export default function WorkPage() {
       timeframe: '16 Weeks Sprint',
       desc: 'Centralized plant management software unifying raw material chemical batch yields, real-time tank level monitors, automated GST e-way bills, quality test certificates (COA), and dispatch barcodes across 3 warehouses.',
       tags: ['Batch Manufacturing', 'Chemical ERP', 'GST E-Invoicing', 'Warehouse Barcodes', 'COA Lab Vault'],
-      image: '/assets/images/project-chemical.jpg',
+      image: '/assets/images/aurachem-erp-panel.jpg',
       metrics: ['99.4% Stock Accuracy', '15 min Batch Reconciliation', 'Zero Regulatory Fines'],
     },
     {
@@ -40,7 +40,7 @@ export default function WorkPage() {
       timeframe: '8 Weeks Sprint',
       desc: 'Ultra-fast Next.js property portal featuring immersive 3D walkthroughs, unit availability grids, automated brochure download gating, and broker commission attribution dashboards.',
       tags: ['Next.js 16', '3D Walkthroughs', 'Lead Gating', 'Broker Network', 'Performance Engine'],
-      image: '/assets/images/project-realestate.jpg',
+      image: '/assets/images/nexus-realestate-panel.jpg',
       metrics: ['42% Qualified Lead Lift', '1.1s Mobile Page Load', '2,400+ Monthly Inquiries'],
     },
   ];
@@ -69,8 +69,8 @@ export default function WorkPage() {
                 onClick={() => setActiveFilter(cat)}
                 data-cursor="Select"
                 className={`text-xs font-bold uppercase tracking-wider px-5 py-2.5 transition-all duration-300 border ${activeFilter === cat
-                    ? 'bg-[var(--color-signal)] text-[#050505] border-[var(--color-signal)] shadow-[0_0_15px_rgba(41,217,255,0.4)]'
-                    : 'bg-white/5 text-[var(--color-silver)] border-white/10 hover:border-white/30'
+                  ? 'bg-[var(--color-signal)] text-[#050505] border-[var(--color-signal)] shadow-[0_0_15px_rgba(41,217,255,0.4)]'
+                  : 'bg-white/5 text-[var(--color-silver)] border-white/10 hover:border-white/30'
                   }`}
               >
                 {cat}
@@ -134,7 +134,7 @@ export default function WorkPage() {
                     src={proj.image}
                     alt={proj.title}
                     fill
-                    className="object-cover object-top hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </div>
               </div>
