@@ -12,14 +12,15 @@ export default function WorkPage() {
   const projects = [
     {
       id: '01',
-      title: 'Solarix Energy EPC Suite',
-      cat: 'Custom CRM',
-      client: 'Solarix Solar Infrastructure Pvt Ltd',
-      timeframe: '12 Weeks Sprint',
-      desc: 'Complete commercial & residential solar installation management. Connects lead capture from ads directly to GPS site audit technicians, automated DISCOM net-metering subsidy forms, and automated WhatsApp payment milestones.',
-      tags: ['Solar EPC', 'Custom CRM', 'Field Audits', 'WhatsApp Cloud API', 'Milestone Invoicing'],
-      image: '/assets/images/solarix-crm-panel.jpg',
-      metrics: ['3.4x Faster Pipeline Velocity', '100% Elimination of Lost Leads', '48hr Subsidy Filing'],
+      title: 'The Poonam Hair Salon',
+      cat: 'Web Applications',
+      client: 'The Poonam Hair Salon (Zadeshwar, Bharuch)',
+      timeframe: 'Live Production Deployment',
+      desc: 'Complete digital flagship engineered in a royal plum, soft lavender, and champagne-gold palette for Bharuch No.01 Professional Salon at Rang Complex INOX, Zadeshwar. Includes 7 categorized hair & skin service suites, a 4-part gallery, Google Maps directions, and instant WhatsApp booking.',
+      tags: ['Next.js 16', 'Online Booking', 'WhatsApp API', '7 Service Suites', 'Local SEO'],
+      image: '/assets/images/poonam-salon-panel.jpg',
+      metrics: ['Bharuch No.01 Salon Flagship', '7 Hair & Skin Service Suites', 'Direct WhatsApp Booking'],
+      liveUrl: 'https://www.thepoonamsalon.shop/',
     },
     {
       id: '02',
@@ -111,16 +112,28 @@ export default function WorkPage() {
                   ))}
                 </div>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {proj.tags.map((tag, i) => (
-                    <span
-                      key={i}
-                      className="text-[0.6875rem] font-semibold uppercase tracking-wider px-3 py-1 bg-white/5 border border-white/10 text-[var(--color-silver)]"
+                {/* Tags & Live Link */}
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <div className="flex flex-wrap gap-2">
+                    {proj.tags.map((tag, i) => (
+                      <span
+                        key={i}
+                        className="text-[0.6875rem] font-semibold uppercase tracking-wider px-3 py-1 bg-white/5 border border-white/10 text-[var(--color-silver)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-bold uppercase tracking-wider text-[var(--color-signal)] hover:underline whitespace-nowrap"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      Visit Live Site ↗
+                    </a>
+                  )}
                 </div>
               </div>
 

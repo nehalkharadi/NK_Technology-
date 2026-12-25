@@ -51,18 +51,12 @@ function StackingCard({ proj, idx, total, progress }) {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 md:gap-10 items-center relative z-10">
           {/* Left Column: Project Details */}
           <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col gap-2.5 sm:gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <span className="font-mono text-xs font-semibold text-[var(--color-signal)] shrink-0">
-                  {proj.id} {'//'}
-                </span>
-                <span className="label text-[var(--color-mute)] text-[0.625rem] sm:text-xs truncate">
-                  {proj.category}
-                </span>
-              </div>
-
-              <span className="font-mono text-[0.6875rem] text-[var(--color-mute)] shrink-0">
-                {proj.id} / 0{total}
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <span className="font-mono text-xs font-semibold text-[var(--color-signal)] shrink-0">
+                {proj.id} {'//'}
+              </span>
+              <span className="label text-[var(--color-mute)] text-[0.625rem] sm:text-xs truncate">
+                {proj.category}
               </span>
             </div>
 
@@ -96,13 +90,25 @@ function StackingCard({ proj, idx, total, progress }) {
                 </span>
               </div>
 
-              <Link
-                href={proj.href}
-                data-cursor="Explore"
-                className="inline-flex items-center gap-1 text-[0.6875rem] sm:text-xs font-bold uppercase tracking-wider text-[var(--color-signal)] hover:underline whitespace-nowrap"
-              >
-                Explore →
-              </Link>
+              {proj.href.startsWith('http') ? (
+                <a
+                  href={proj.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="Visit"
+                  className="inline-flex items-center gap-1 text-[0.6875rem] sm:text-xs font-bold uppercase tracking-wider text-[var(--color-signal)] hover:underline whitespace-nowrap"
+                >
+                  Visit Live Site ↗
+                </a>
+              ) : (
+                <Link
+                  href={proj.href}
+                  data-cursor="Explore"
+                  className="inline-flex items-center gap-1 text-[0.6875rem] sm:text-xs font-bold uppercase tracking-wider text-[var(--color-signal)] hover:underline whitespace-nowrap"
+                >
+                  Explore →
+                </Link>
+              )}
             </div>
           </div>
 
@@ -110,6 +116,8 @@ function StackingCard({ proj, idx, total, progress }) {
           <div className="order-1 lg:order-2 lg:col-span-7 w-full shrink-0">
             <Link
               href={proj.href}
+              target={proj.href.startsWith('http') ? '_blank' : undefined}
+              rel={proj.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               data-cursor="View"
               className="block relative w-full aspect-[16/9] sm:aspect-[16/10] overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#050505] group-hover:border-[var(--color-signal)]/60 transition-colors duration-500 shadow-2xl"
             >
@@ -140,15 +148,15 @@ export default function SelectedWork() {
   const projects = [
     {
       id: '01',
-      title: 'Solarix Energy EPC Suite',
-      category: 'Enterprise CRM & Field Workflow System',
+      title: 'The Poonam Hair Salon',
+      category: 'Luxury Salon Web Platform & Booking System',
       description:
-        'End-to-end solar project pipeline tracking from lead acquisition and site audit to subsidy document processing, installer scheduling, and automated WhatsApp payment milestones.',
-      tags: ['Solar EPC', 'Custom CRM', 'WhatsApp API', 'Field Audits', 'Milestone Invoicing'],
-      image: '/assets/images/solarix-crm-panel.jpg',
-      badge: '[ 01 // SOLARIX CRM ]',
-      metric: '3.4x faster pipeline velocity',
-      href: '/work',
+        'Bespoke Next.js web application built for Bharuch’s premier salon in Zadeshwar, featuring 7 hair & skin service suites, a 4-stage photo gallery, instant WhatsApp appointment booking, and full local SEO.',
+      tags: ['Next.js 16', 'Online Booking', 'WhatsApp API', '7 Service Suites', 'Local SEO'],
+      image: '/assets/images/poonam-salon-panel.jpg',
+      badge: '[ 01 // POONAM SALON ]',
+      metric: 'Bharuch No.01 Salon · Live Booking',
+      href: 'https://www.thepoonamsalon.shop/',
     },
     {
       id: '02',
